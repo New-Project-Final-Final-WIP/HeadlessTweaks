@@ -7,7 +7,7 @@
 		<Version>2.2.1</Version>
 
 		<Company>New_Project_Final_Final_WIP</Company>
-		<Copyright>Copyright © $(Company) 2025</Copyright>
+		<Copyright>Copyright © $(Company) 2026</Copyright>
 
 		<Authors>$(Company)</Authors>
 		<AssemblyTitle>$(Product)</AssemblyTitle>
@@ -20,7 +20,7 @@
 	<PropertyGroup>
 		<OutputType>Library</OutputType>
 		<AppDesignerFolder>Properties</AppDesignerFolder>
-		<TargetFrameworks>net10.0</TargetFrameworks>
+		<TargetFrameworks>net11.0</TargetFrameworks>
 		<LangVersion>preview</LangVersion>
 		<FileAlignment>512</FileAlignment>
 		<Deterministic>true</Deterministic>
@@ -55,6 +55,7 @@
 		<HeadlessPath Condition="Exists('E:\Resonite\Headless\')">E:\Resonite\Headless\</HeadlessPath>
 		
 		<HeadlessData>$(HeadlessPath)</HeadlessData>
+		<HeadlessData Condition="Exists('$(HeadlessPath)Headless\')">$(HeadlessPath)Headless\</HeadlessData>
 		<HeadlessData Condition="Exists('$(HeadlessPath)\Windows\Headless\')">$(HeadlessPath)Windows\Headless\</HeadlessData>
 		<HeadlessData Condition="Exists('$(HeadlessPath)\Resonite\Headless\')">$(HeadlessPath)Resonite/Headless/</HeadlessData>
 		
@@ -68,6 +69,8 @@
 	<ItemGroup>
 		<!-- Referencing Webhook will also reference Core and Rest -->
 		<PackageReference Include="Discord.Net.Webhook" Version="3.18.0"/>
+		<PackageReference Include="ResoniteModLoader" Version="5.0.5" />
+		<PackageReference Include="Lib.Harmony" Version="3.0.0-rc.9" />
 	</ItemGroup>
 
 	<ItemDefinitionGroup>
@@ -78,10 +81,6 @@
 	</ItemDefinitionGroup>
 	
 	<ItemGroup>
-		<Reference Include="HarmonyLib">
-			<HintPath>$(ModLibrariesPath)0Harmony.dll</HintPath>
-			<HintPath Condition="Exists('$(HeadlessPath)0Harmony.dll')">$(HeadlessPath)0Harmony.dll</HintPath>
-		</Reference>
 		<Reference Include="Elements.Core">
 			<HintPath>$(HeadlessData)Elements.Core.dll</HintPath>
 		</Reference>
@@ -111,11 +110,6 @@
 			<HintPath Condition="Exists('$(HeadlessData)\$(AppName).exe')">$(HeadlessData)\$(AppName).exe</HintPath>
 			<HintPath Condition="Exists('$(HeadlessPath)\$(AppName).dll')">$(HeadlessPath)\$(AppName).dll</HintPath>
 			<HintPath Condition="Exists('$(HeadlessData)\$(AppName).dll')">$(HeadlessData)\$(AppName).dll</HintPath>
-		</Reference>
-		<Reference Include="$(AppName)ModLoader">
-			<HintPath>$(HeadlessPath)$(AppName)ModLoader.dll</HintPath>
-			<HintPath Condition="Exists('$(HeadlessPath)Libraries\$(AppName)ModLoader.dll')">$(HeadlessPath)Libraries\$(AppName)ModLoader.dll</HintPath>
-			<HintPath Condition="Exists('$(AppPath)Libraries\$(AppName)ModLoader.dll')">$(AppPath)Libraries\$(AppName)ModLoader.dll</HintPath>
 		</Reference>
 		<Reference Include="Newtonsoft.Json">
 			<HintPath>$(HeadlessPath)\Newtonsoft.Json.dll</HintPath>
