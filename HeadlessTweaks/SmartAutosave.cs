@@ -4,7 +4,6 @@ using HarmonyLib;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
-using System.Runtime.CompilerServices;
 
 namespace HeadlessTweaks
 {
@@ -12,20 +11,14 @@ namespace HeadlessTweaks
     {
         internal static void Init(Harmony harmony)
         {
-            // Thank you zonni from stack overflow for finally teaching me AsyncStateMachineAttribute exists
-
             // Get the existing HandlerLoop method from WorldHandler
             var handlerLoopMethod = typeof(WorldHandler).GetMethod("HandlerLoop", BindingFlags.Instance | BindingFlags.NonPublic);
-            // Because it is async we want to get it's state machine, we can find this by it's AsyncStateMachineAttribute
-            var stateMachineAttr = handlerLoopMethod.GetCustomAttribute<AsyncStateMachineAttribute>();
-            // And from that state machine we can get the generated type and it's MoveNext method
-            var moveNextMethod = stateMachineAttr.StateMachineType.GetMethod("MoveNext", BindingFlags.Instance | BindingFlags.NonPublic);
 
             // Get our transpiler function
             var transpiler = typeof(SmartAutosave).GetMethod(nameof(Transpile));
 
             // Patch world handler's handler loop
-            harmony.Patch(moveNextMethod, transpiler: new(transpiler));
+            harmony.Patch(handlerLoopMethod, transpiler: new(transpiler));
         }
 
         /// <summary>
