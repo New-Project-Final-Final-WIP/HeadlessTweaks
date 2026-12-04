@@ -1,7 +1,5 @@
 using HarmonyLib;
 using ResoniteModLoader;
-using System.Collections.Generic;
-using SkyFrost.Base;
 
 namespace HeadlessTweaks
 {
@@ -14,45 +12,12 @@ namespace HeadlessTweaks
 
         public static ModConfiguration config;
 
-        [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<List<string>> AutoInviteOptOutList = new("AutoInviteOptOut", "Auto Invite Opt Out", () => [], internalAccessOnly: true);
-
-        [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<Dictionary<string, PermissionLevel>> PermissionLevels = new("PermissionLevels", "Permission Levels", () => []);
-
-        [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<Dictionary<string, string>> WorldRoster = new("WorldRoster", "World Roster", () => []);
-
-        // Rename sessions in webhook
-        // SessionIds to Name
-        [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<Dictionary<string, string>> SessionIdToName = new("SessionIdToName", "SessionIdToName", () => []);
-            
-        // Default session access level for new sessions
-        [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<SessionAccessLevel> DefaultSessionAccessLevel = new("DefaultSessionAccessLevel", "Default Session Access Level", () => SessionAccessLevel.ContactsPlus);
-
-        // Default session hidden status for new sessions
-        [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<bool> DefaultSessionHidden = new("DefaultSessionHidden", "Default Session Hidden", () => true);
-
-        // secondary alpha for lists in messages float
-        [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<float?> AlternateListAlpha = new("AlternateListAlpha", "Alternate List Alpha", () => 0.4f);
-
-        // Disable autosave if no one is in world
-        [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<bool> SmartAutosaveEnabled = new("SmartAutosave", "Disable autosave if there are no users in current world", () => false);
-
-        [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<bool> AutoHandleInviteRequests = new("AutoHandleInviteRequests", "Allow headless tweaks automatically handle direct invite requests based on the same rules as reqInvite", () => true);
-
         partial void HandleOldKeys();
 
         public override void OnEngineInit()
         {
             config = GetConfiguration();
-            // Initialize default values)
+            // Initialize default values
             HandleOldKeys();
 
             config.Save(true);

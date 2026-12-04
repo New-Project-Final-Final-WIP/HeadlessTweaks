@@ -24,4 +24,10 @@ public partial class HeadlessTweaks {
     public static readonly ModConfigurationKey<List<Webhooks.WebhookDefinition>> WebhookDefinitions = new("Webhooks", "Webhook configurations", computeDefault: () => [
         new () {Url = "https://discord.com/api/webhooks/{ID}/{KEY}"}
     ]);
+
+    
+    // Rename sessions in webhook
+    // SessionIds to Name
+    [AutoRegisterConfigKey]
+    public static readonly ModConfigurationKey<Dictionary<string, string>> SessionIdToName = new("SessionIdToName", "SessionIdToName", () => []);
 }
