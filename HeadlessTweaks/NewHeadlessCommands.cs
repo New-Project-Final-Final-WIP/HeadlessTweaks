@@ -53,7 +53,7 @@ namespace HeadlessTweaks
             }));
 
 
-            if (HeadlessTweaks.config.GetValue(HeadlessTweaks.UseDiscordWebhook) && HeadlessTweaks.isDiscordLoaded)
+            if (HeadlessTweaks.config.GetValue(HeadlessTweaks.UseDiscordWebhook))
             {
                 handler.RegisterCommand(new GenericCommand("sendToDiscord", "Sends a message to discord", "<message>", (h, world, args) =>
                 {
@@ -63,7 +63,7 @@ namespace HeadlessTweaks
                         return;
                     }
 
-                    DiscordIntegration.DiscordHelper.SendEmbed(string.Join(" ", [.. args]), RadiantUI_Constants.Hero.PURPLE);
+                    Webhooks.WebhookInterface.SendEmbed(string.Join(" ", [.. args]), RadiantUI_Constants.Hero.PURPLE);
                 }));
             }
         }

@@ -28,13 +28,9 @@
 	
 	<PropertyGroup>
 		<CopyToMods>true</CopyToMods>
-		<CopyDiscordToLib>true</CopyDiscordToLib>
 
 		<DebugSymbols Condition="'$(Configuration)'=='Release'">false</DebugSymbols>
 		<DebugType Condition="'$(Configuration)'=='Release'">None</DebugType>
-		
-		<!-- Include Nuget packages in output -->
-		<CopyLocalLockFileAssemblies Condition="$(CopyDiscordToLib) And $(CopyToMods)">true</CopyLocalLockFileAssemblies>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -67,8 +63,6 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<!-- Referencing Webhook will also reference Core and Rest -->
-		<PackageReference Include="Discord.Net.Webhook" Version="3.18.0"/>
 		<PackageReference Include="ResoniteModLoader" Version="5.0.5" />
 		<PackageReference Include="Lib.Harmony" Version="3.0.0-rc.9" />
 	</ItemGroup>
@@ -119,13 +113,5 @@
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="$(CopyToMods)">
 		<Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModsPath)" />
 		<Message Text="Copied $(TargetFileName) to $(ModsPath)" Importance="high" />
-	</Target>
-
-	<Target Name="CopyDiscordLibs" AfterTargets="PostBuild" Condition="$(CopyDiscordToLib) And $(CopyToMods)">
-		<ItemGroup>
-			<DiscordLibraries Include="$(TargetDir)Discord.Net.*.dll" />
-		</ItemGroup>
-		<Copy SourceFiles="@(DiscordLibraries)" DestinationFolder="$(ModLibrariesPath)" SkipUnchangedFiles="true" />
-		<Message Text="Copied DiscordNet Libraries to $(ModLibrariesPath)" Importance="high" />
 	</Target>
 </Project>

@@ -1,6 +1,5 @@
 using HarmonyLib;
 using ResoniteModLoader;
-using System;
 using System.Collections.Generic;
 using SkyFrost.Base;
 using Elements.Core;
@@ -13,8 +12,6 @@ namespace HeadlessTweaks
         public override string Author => "New_Project_Final_Final_WIP";
         public override string Version => "2.2.2";
         public override string Link => "https://github.com/New-Project-Final-Final-WIP/HeadlessTweaks";
-
-        public static bool isDiscordLoaded = false;
 
         public static ModConfiguration config;
 
@@ -33,13 +30,13 @@ namespace HeadlessTweaks
         public static readonly ModConfigurationKey<ulong?> DiscordWebhookThreadID = new("DiscordWebhookThreadID", "Optional Discord Webhook Thread ID", () => null);
 
         [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<Dictionary<DiscordIntegration.DiscordEvents, bool>> DiscordWebhookEnabledEvents = new("DiscordWebhookEnabledEvents", "Enabled Discord webhook events", () => new()
+        public static readonly ModConfigurationKey<Dictionary<Webhooks.WebhookEvents, bool>> DiscordWebhookEnabledEvents = new("DiscordWebhookEnabledEvents", "Enabled Discord webhook events", () => new()
         {
-            { DiscordIntegration.DiscordEvents.EngineStart, false },
+            { Webhooks.WebhookEvents.EngineStart, false },
         });
 
         [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<Dictionary<DiscordIntegration.DiscordEvents, colorX>> DiscordWebhookEventColors = new("DiscordWebhookEventColors", "Discord webhook event colors", () => []);
+        public static readonly ModConfigurationKey<Dictionary<Webhooks.WebhookEvents, colorX>> DiscordWebhookEventColors = new("DiscordWebhookEventColors", "Discord webhook event colors", () => []);
 
         [AutoRegisterConfigKey]
         public static readonly ModConfigurationKey<bool> DiscordLinkToSession = new("DiscordLinkToSession", "Add a link to open the session in the discord session started message", () => true);
@@ -86,18 +83,9 @@ namespace HeadlessTweaks
             config.Save(true);
             Harmony harmony = new("page.newweb.HeadlessTweaks");
 
-            // Check if the Discord namespace exists
-            // If it does, we can assume that the Discord.NET library is installed
-            // and we can init the Discord client
             if (config.GetValue(UseDiscordWebhook))
             {
-                isDiscordLoaded = Type.GetType("Discord.Webhook.DiscordWebhookClient, Discord.Net.Webhook") != null;
-
-                if (isDiscordLoaded) {
-                    Msg("Discord.NET library found");
-                    DiscordIntegration.Init(harmony);
-                }
-                else Warn("Discord.NET library not found, but the UseDiscordWebhook option is enabled. Please put the Discord.NET library dlls in rml_libs to use this feature.");
+                Webhooks.WebhookEventHooks.Init(harmony);
             }
 
             // If we are not loaded by a headless client skip the rest
