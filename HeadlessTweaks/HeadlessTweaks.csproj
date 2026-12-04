@@ -105,9 +105,6 @@
 			<HintPath Condition="Exists('$(HeadlessPath)\$(AppName).dll')">$(HeadlessPath)\$(AppName).dll</HintPath>
 			<HintPath Condition="Exists('$(HeadlessData)\$(AppName).dll')">$(HeadlessData)\$(AppName).dll</HintPath>
 		</Reference>
-		<Reference Include="Newtonsoft.Json">
-			<HintPath>$(HeadlessPath)\Newtonsoft.Json.dll</HintPath>
-		</Reference>
 	</ItemGroup>
 
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="$(CopyToMods)">
