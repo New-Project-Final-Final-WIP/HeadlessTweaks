@@ -47,8 +47,7 @@ partial class HeadlessTweaks {
             config.TryGetValue(_oldDiscordWebhookThreadID, out ulong? oldThreadId);
 
             Webhooks.WebhookDefinition def = new () {
-                Id = oldId,
-                Key = oldKey,
+                Url = "https://discord.com/api/webhooks/" + oldId + "/" + oldKey,
                 Username = oldUsername,
                 Avatar = oldAvatar,
                 ThreadId = oldThreadId

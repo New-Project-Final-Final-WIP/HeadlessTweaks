@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using System.Text.Json;
 using System.Text;
+using System.Web;
 
 
 namespace HeadlessTweaks.Webhooks;
@@ -39,27 +40,43 @@ public static class WebhookInterface
     }
 
     public static async Task PostWebhook(string content = null, WebhookEmbed[] embeds = null) {
+        // We require either content or embeds to be defined
         if(content == null && embeds == null) {
-            content = "null";
+            HeadlessTweaks.Error("No content or embeds!");
+            return;
         }
 
         foreach(var definition in HeadlessTweaks.WebhookDefinitions.Value) {
             if(!definition.IsEnabled) continue;
 
-            string uri = "https://discord.com/api/webhooks/" + definition.Id + "/" + definition.Key;
-            if(definition.ThreadId != null) {
-                uri += "?thread_id=" + definition.ThreadId;
+            // Skip on bad url
+            if(!Uri.IsWellFormedUriString(definition.Url, UriKind.RelativeOrAbsolute)) {
+                HeadlessTweaks.Warn("Bad formatted webhook url!");
+                continue;
             }
 
-            string body = JsonSerializer.Serialize(new WebhookMessage(content, GetNameOrDefault(definition.Username), GetAvatarOrDefault(definition.Avatar), embeds));
+            // Append the query strings to the uri
+            UriBuilder uriBuilder = new(definition.Url);
+            var parameters = HttpUtility.ParseQueryString(uriBuilder.Query);
+            if(definition.ThreadId != null) {
+                parameters["thread_id"] = definition.ThreadId.ToString();
+            }
+            uriBuilder.Query = parameters.ToString();
 
-            using HttpRequestMessage request = new(HttpMethod.Post, uri) {
+            // Serialize the webhook message
+            string body = JsonSerializer.Serialize(new WebhookMessage(content, GetNameOrDefault(definition.Username), GetAvatarOrDefault(definition.Avatar), embeds));
+            
+            // Create a post request for the webhook
+            using HttpRequestMessage request = new(HttpMethod.Post, uriBuilder.Uri) {
                 Content = new StringContent(body, Encoding.UTF8, "application/json")
             };
             
+            // Send off the request
             try {
                 using HttpResponseMessage response = await Engine.Current.Cloud.SafeHttpClient.SendAsync(request);
-            } catch (Exception e) {
+                // Throw an error if we did not get a success
+                response.EnsureSuccessStatusCode();
+            } catch (HttpRequestException e) {
                 ResoniteModLoader.ResoniteMod.Error(e.ToString());
             }
         }
@@ -72,10 +89,7 @@ public static class WebhookInterface
 
 
     /* Specialized Embeds */
-    public static void SendStartEmbed(Engine engine, string action, uint color)
-    {
-        SendEmbed(string.Format(action, Engine.CurrentVersion, engine.LocalUserName), color);
-    }
+    public static void SendStartEmbed(Engine engine, string action, uint color) => SendEmbed(string.Format(action, Engine.CurrentVersion, engine.LocalUserName), color);
 
     public static void SendWorldEmbed(World world, string action, uint color, bool linkToSession = false)
     {
