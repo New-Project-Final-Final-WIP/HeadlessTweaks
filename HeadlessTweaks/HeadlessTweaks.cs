@@ -47,10 +47,13 @@ namespace HeadlessTweaks
         [AutoRegisterConfigKey]
         public static readonly ModConfigurationKey<bool> AutoHandleInviteRequests = new("AutoHandleInviteRequests", "Allow headless tweaks automatically handle direct invite requests based on the same rules as reqInvite", () => true);
 
+        partial void HandleOldKeys();
+
         public override void OnEngineInit()
         {
             config = GetConfiguration();
-            // Initialize default values
+            // Initialize default values)
+            HandleOldKeys();
 
             config.Save(true);
             Harmony harmony = new("page.newweb.HeadlessTweaks");
