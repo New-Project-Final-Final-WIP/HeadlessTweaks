@@ -50,7 +50,7 @@ partial class HeadlessTweaks {
                 Url = "https://discord.com/api/webhooks/" + oldId + "/" + oldKey,
                 Username = oldUsername,
                 Avatar = oldAvatar,
-                ThreadId = oldThreadId
+                ThreadID = oldThreadId
             };
 
             var list = WebhookDefinitions.Value;

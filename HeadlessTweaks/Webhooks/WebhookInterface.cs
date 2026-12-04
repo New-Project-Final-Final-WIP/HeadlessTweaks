@@ -47,7 +47,7 @@ public static class WebhookInterface
         }
 
         foreach(var definition in HeadlessTweaks.WebhookDefinitions.Value) {
-            if(!definition.IsEnabled) continue;
+            if(definition.Disabled) continue;
 
             // Skip on bad url
             if(!Uri.IsWellFormedUriString(definition.Url, UriKind.RelativeOrAbsolute)) {
@@ -58,8 +58,8 @@ public static class WebhookInterface
             // Append the query strings to the uri
             UriBuilder uriBuilder = new(definition.Url);
             var parameters = HttpUtility.ParseQueryString(uriBuilder.Query);
-            if(definition.ThreadId != null) {
-                parameters["thread_id"] = definition.ThreadId.ToString();
+            if(definition.ThreadID != null) {
+                parameters["thread_id"] = definition.ThreadID.ToString();
             }
             uriBuilder.Query = parameters.ToString();
 
