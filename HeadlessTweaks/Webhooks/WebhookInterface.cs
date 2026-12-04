@@ -10,77 +10,65 @@ namespace HeadlessTweaks.Webhooks;
 
 public static class WebhookInterface
 {
-    public static string DiscordWebhookName
-    {
-        get
+    private static string GetNameOrDefault(string username) {
+        // if the username is empty, use the default username
+        if (string.IsNullOrWhiteSpace(username))
         {
-            var username = HeadlessTweaks.config.GetValue(HeadlessTweaks.DiscordWebhookUsername);
-
-            // if the username is empty, use the default username
-            if (string.IsNullOrWhiteSpace(username))
-            {
-                username = Engine.Current.LocalUserName;
-            }
-            return username;
+            username = Engine.Current.LocalUserName;
         }
+        return username;
     }
-    
-    public static string DiscordWebhookAvatar
-    {
-        get
+    private static string GetAvatarOrDefault(string avatarUrl) {
+        // if the avatarUrl is empty, use the default avatarUrl
+        if (string.IsNullOrWhiteSpace(avatarUrl))
         {
-            var avatarUrl = HeadlessTweaks.config.GetValue(HeadlessTweaks.DiscordWebhookAvatar);
-
-            // if the avatarUrl is empty, use the default avatarUrl
-            if (string.IsNullOrWhiteSpace(avatarUrl))
-            {
-                avatarUrl = Engine.Current.Cloud?.CurrentUser?.Profile?.IconUrl;
-            }
-
-            Uri.TryCreate(avatarUrl, UriKind.Absolute, out Uri uri);
-
-            if(uri == null) uri = OfficialAssets.Graphics.Thumbnails.AnonymousHeadset;
-            
-
-            if (Engine.Current.Cloud.Assets.IsValidDBUri(uri))
-            { // Convert from NeosDB to Https if needed
-                uri = Engine.Current.Cloud.Assets.DBToHttp(uri, SkyFrost.Base.DB_Endpoint.Default);
-            }
-            avatarUrl = uri.ToString();
-            return avatarUrl;
+            avatarUrl = Engine.Current.Cloud?.CurrentUser?.Profile?.IconUrl;
         }
+
+        Uri.TryCreate(avatarUrl, UriKind.Absolute, out Uri uri);
+
+        if(uri == null) uri = OfficialAssets.Graphics.Thumbnails.AnonymousHeadset;
+        
+
+        if (Engine.Current.Cloud.Assets.IsValidDBUri(uri))
+        { // Convert from SkyFrost database uri to Https if needed
+            uri = Engine.Current.Cloud.Assets.DBToHttp(uri, SkyFrost.Base.DB_Endpoint.Default);
+        }
+        avatarUrl = uri.ToString();
+        return avatarUrl;
     }
 
-
-
-    public static async Task PostWebhook(string content = null, string username = null, string avatarUrl = null, WebhookEmbed[] embeds = null) {
+    public static async Task PostWebhook(string content = null, WebhookEmbed[] embeds = null) {
         if(content == null && embeds == null) {
             content = "null";
         }
 
-        ulong? threadId = HeadlessTweaks.config.GetValue(HeadlessTweaks.DiscordWebhookThreadID);
-        string uri = "https://discord.com/api/webhooks/" + HeadlessTweaks.config.GetValue(HeadlessTweaks.DiscordWebhookID) + "/" + HeadlessTweaks.config.GetValue(HeadlessTweaks.DiscordWebhookKey);
-        if(threadId != null) {
-            uri += "?thread_id=" + threadId;
-        }
+        foreach(var definition in HeadlessTweaks.WebhookDefinitions.Value) {
+            if(!definition.IsEnabled) continue;
 
-        string body = JsonSerializer.Serialize(new WebhookMessage(content, username, avatarUrl, embeds));
+            string uri = "https://discord.com/api/webhooks/" + definition.Id + "/" + definition.Key;
+            if(definition.ThreadId != null) {
+                uri += "?thread_id=" + definition.ThreadId;
+            }
 
-        using HttpRequestMessage request = new(HttpMethod.Post, uri) {
-            Content = new StringContent(body, Encoding.UTF8, "application/json")
-        };
-        
-        try {
-            using HttpResponseMessage response = await Engine.Current.Cloud.SafeHttpClient.SendAsync(request);
-        } catch (Exception e) {
-            ResoniteModLoader.ResoniteMod.Error(e.ToString());
+            string body = JsonSerializer.Serialize(new WebhookMessage(content, GetNameOrDefault(definition.Username), GetAvatarOrDefault(definition.Avatar), embeds));
+
+            using HttpRequestMessage request = new(HttpMethod.Post, uri) {
+                Content = new StringContent(body, Encoding.UTF8, "application/json")
+            };
+            
+            try {
+                using HttpResponseMessage response = await Engine.Current.Cloud.SafeHttpClient.SendAsync(request);
+            } catch (Exception e) {
+                ResoniteModLoader.ResoniteMod.Error(e.ToString());
+            }
         }
     }
 
 
     /* General Webhooks */
     public static async void SendEmbed(string message, Elements.Core.colorX color) => SendEmbed(message, color.ToColorCode());
-    public static async void SendEmbed(string message, uint color) => await PostWebhook(username: DiscordWebhookName, avatarUrl: DiscordWebhookAvatar, embeds: [new(message, color)]);
+    public static async void SendEmbed(string message, uint color) => await PostWebhook(embeds: [new(message, color)]);
 
 
     /* Specialized Embeds */
@@ -101,7 +89,7 @@ public static class WebhookInterface
 
         string message = string.Format("{0} [{1}] {2}", SessionName, world.HostUser.UserName, action);
 
-        if (linkToSession && HeadlessTweaks.DiscordLinkToSession.GetValue()) {
+        if (linkToSession && HeadlessTweaks.WebhookLinkToSession.GetValue()) {
             message += $"\n-# [Join Session](<{Engine.Current.Cloud.ApiEndpoint + "/open/session/" + world.SessionId}>)";
         }
 
@@ -133,10 +121,10 @@ public static class WebhookInterface
         }
 
 
-        string userIcon = null;// = cloudUser?.Profile?.IconUrl;
+        string userIcon = null;
 
         if (userIconUri != null && cloud.Assets.IsValidDBUri(userIconUri))
-        { // Convert from NeosDB to Https if needed
+        { // Convert from SkyFrost database uri to Https if needed
             userIcon = cloud.Assets.DBToHttp(userIconUri, SkyFrost.Base.DB_Endpoint.Default).AbsoluteUri;
         }
 
@@ -158,7 +146,7 @@ public static class WebhookInterface
 
         try
         {
-            await PostWebhook(username: DiscordWebhookName, avatarUrl: DiscordWebhookAvatar, embeds: [embed]);
+            await PostWebhook(embeds: [embed]);
         }
         catch (Exception e)
         {

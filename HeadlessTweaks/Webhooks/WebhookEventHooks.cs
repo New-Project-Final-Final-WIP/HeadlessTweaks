@@ -8,12 +8,7 @@ namespace HeadlessTweaks.Webhooks;
 public class WebhookEventHooks {
     public static void Init(Harmony harmony)
     {
-        if (!HeadlessTweaks.config.GetValue(HeadlessTweaks.UseDiscordWebhook)) return;
-        if (string.IsNullOrWhiteSpace(HeadlessTweaks.config.GetValue(HeadlessTweaks.DiscordWebhookID)) || string.IsNullOrWhiteSpace(HeadlessTweaks.config.GetValue(HeadlessTweaks.DiscordWebhookKey)))
-        {
-            HeadlessTweaks.Error("Webhook Key or Id is not defined in config");
-            return;
-        }
+        if (!HeadlessTweaks.config.GetValue(HeadlessTweaks.UseWebhooks)) return;
 
         var startSession = typeof(World).GetMethod("StartSession");
         var saveWorld = typeof(World).GetMethod("SaveWorld");

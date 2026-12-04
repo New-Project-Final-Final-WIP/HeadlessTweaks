@@ -2,11 +2,10 @@ using HarmonyLib;
 using ResoniteModLoader;
 using System.Collections.Generic;
 using SkyFrost.Base;
-using Elements.Core;
 
 namespace HeadlessTweaks
 {
-    public class HeadlessTweaks : ResoniteMod
+    public partial class HeadlessTweaks : ResoniteMod
     {
         public override string Name => "HeadlessTweaks";
         public override string Author => "New_Project_Final_Final_WIP";
@@ -14,33 +13,6 @@ namespace HeadlessTweaks
         public override string Link => "https://github.com/New-Project-Final-Final-WIP/HeadlessTweaks";
 
         public static ModConfiguration config;
-
-        [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<bool> UseDiscordWebhook = new("UseDiscordWebhook", "Use Discord Webhook", () => false);
-
-        [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<string> DiscordWebhookID = new("DiscordWebhookID", "Discord Webhook ID", () => null);
-        [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<string> DiscordWebhookKey = new("DiscordWebhookKey", "Discord Webhook Key", () => null);
-        [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<string> DiscordWebhookUsername = new("DiscordWebhookUsername", "Discord Webhook Username", () => null);
-        [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<string> DiscordWebhookAvatar = new("DiscordWebhookAvatar", "Discord Webhook Avatar", () => null);
-        [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<ulong?> DiscordWebhookThreadID = new("DiscordWebhookThreadID", "Optional Discord Webhook Thread ID", () => null);
-
-        [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<Dictionary<Webhooks.WebhookEvents, bool>> DiscordWebhookEnabledEvents = new("DiscordWebhookEnabledEvents", "Enabled Discord webhook events", () => new()
-        {
-            { Webhooks.WebhookEvents.EngineStart, false },
-        });
-
-        [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<Dictionary<Webhooks.WebhookEvents, colorX>> DiscordWebhookEventColors = new("DiscordWebhookEventColors", "Discord webhook event colors", () => []);
-
-        [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<bool> DiscordLinkToSession = new("DiscordLinkToSession", "Add a link to open the session in the discord session started message", () => true);
-
 
         [AutoRegisterConfigKey]
         public static readonly ModConfigurationKey<List<string>> AutoInviteOptOutList = new("AutoInviteOptOut", "Auto Invite Opt Out", () => [], internalAccessOnly: true);
@@ -83,7 +55,7 @@ namespace HeadlessTweaks
             config.Save(true);
             Harmony harmony = new("page.newweb.HeadlessTweaks");
 
-            if (config.GetValue(UseDiscordWebhook))
+            if (config.GetValue(UseWebhooks))
             {
                 Webhooks.WebhookEventHooks.Init(harmony);
             }

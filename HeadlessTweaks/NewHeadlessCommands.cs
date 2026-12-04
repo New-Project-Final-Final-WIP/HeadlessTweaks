@@ -53,7 +53,7 @@ namespace HeadlessTweaks
             }));
 
 
-            if (HeadlessTweaks.config.GetValue(HeadlessTweaks.UseDiscordWebhook))
+            if (HeadlessTweaks.config.GetValue(HeadlessTweaks.UseWebhooks))
             {
                 handler.RegisterCommand(new GenericCommand("sendToDiscord", "Sends a message to discord", "<message>", (h, world, args) =>
                 {
