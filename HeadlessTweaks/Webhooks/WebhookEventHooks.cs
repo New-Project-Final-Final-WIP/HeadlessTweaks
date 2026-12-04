@@ -40,8 +40,9 @@ public class WebhookEventHooks {
     {
         public static void Postfix(ref World __result)
         {
+            World world = __result;
             __result.UserJoined += UserJoined;
-            __result.UserLeft += UserLeft;
+            __result.UserLeft += user => UserLeft(user, world);
             __result.WorldDestroyed += WorldDestroyed;
             return;
         }
@@ -83,10 +84,10 @@ public class WebhookEventHooks {
         if (!WebhookEvents.UserJoin.IsEnabled()) return;
         WebhookInterface.SendUserEmbed(user, "Joined", WebhookEvents.UserJoin.GetColor());
     }
-    public static void UserLeft(User user)
+    public static void UserLeft(User user, World world)
     {
         if (!WebhookEvents.UserLeft.IsEnabled()) return;
-        WebhookInterface.SendUserEmbed(user, "Left", WebhookEvents.UserLeft.GetColor());
+        WebhookInterface.SendUserEmbed(user, "Left", WebhookEvents.UserLeft.GetColor(), world: world);
     }
     public static void HeadlessStartup()
     {

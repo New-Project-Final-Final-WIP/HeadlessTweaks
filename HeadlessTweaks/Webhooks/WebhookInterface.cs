@@ -72,7 +72,7 @@ public static class WebhookInterface
     public static async void SendWorldEmbed(World world, string action, uint color, bool linkToSession = false)
         => await PostWebhook(embeds: [BuildSessionEmbed(world, action, "{0} [{1}] {2}", color, linkToSession: linkToSession)]);
     
-    public static async void SendUserEmbed(User user, string action, uint color, string userNameOverride = null, string userIdOverride = null)
+    public static async void SendUserEmbed(User user, string action, uint color, string userNameOverride = null, string userIdOverride = null, World world = null)
     {
         var cloud = Engine.Current.Cloud;
         string userName = userNameOverride ?? user.UserName;
@@ -87,7 +87,7 @@ public static class WebhookInterface
         if (!string.IsNullOrWhiteSpace(userId)) userUri = cloud.ApiEndpoint + "/users/" + userId;
 
         // Build Embed
-        WebhookEmbed embed = BuildSessionEmbed(user.World, action, "{2} {0} [{1}]", color, author: new(
+        WebhookEmbed embed = BuildSessionEmbed(world ?? user.World, action, "{2} {0} [{1}]", color, author: new(
             name: userName, 
             icon_url: userIcon,
             url: userUri
