@@ -30,24 +30,37 @@ Minimum permission level required to use this command is Moderator
 ## Configuration
 In your `rml_config` directory there will be a `HeadlessTweaks.json` file with a variety of options. Some chat commands will write to this file so please ensure your `HeadlessTweaks.json` file is writable by the user running your headless server or the user running your containers if running through Docker or Pterodactyl.
 
-Here are some explinations for the options available.
+Here are some explanations for the options available.
 
-### Discord Features
-⚠ **Discord.NET Dependency** ⚠
+### Webhook Features
 
-[Discord.NET](https://discordnet.dev) libraries are a required dependency to use Discord features. Please install your Discord.NET DLLs in your `rml_libs` directory if `UseDiscordWebhook` is set to `true`.
+You have the option to enable Discord/Fluxer integration for a channel. A variety of events will get logged in the channel according to a webhook you specify. When configured, a variety of events will get logged to the channel such as session start/close, user joins/leaves, and world saves.
 
-You have the option to enable Discord integration for a Discord channel. A variety of events will get logged in Discord according to a webhook you specify. When configured, a variety of events will get logged to the channel such as session start/close, user joins/leaves, and world saves.
+You can set `UseWebhooks` to `true` in your config to enable these features. The options are as follows:
 
-You can set `UseDiscordWebhook` to `true` in your config to enable these features. The options are as follows:
+- `UseWebhooks` - Set to `true` to enable Webhook integration features
+- `WebhookLinkToSession` - Set to `true` to add a link to open the session in the Session Started event message
+- `Webhooks` - This is a list of your webhook configurations
 
-- `UseDiscordWebhook` - Set to `true` to enable Discord integration features
-- `DiscordWebhookID` - Webhook ID taken from a Discord channel WebHook integration URL (`https://discord.com/api/webhooks/WEBHOOK_ID_HERE/`)
-- `DiscordWebhookKey` - Webhook Key taken from a Discord channel WebHook integration URL (`https://discord.com/api/webhooks/WEBHOOK_ID_HERE/WEBHOOK_KEY_HERE`)
-- `DiscordWebhookUsername` - Display name that will be attached to messages sent by this integration
-- `DiscordWebhookAvatar` - HTTP or RESDB URL to Avatar/PFP image that will be attached to messages sent by this integration
-- `DiscordWebhookThreadID` - The ID of a thread in the channel the Webhook is from to only send headless messages to that thread - Can be left unset
-- `DiscordLinkToSession` - Set to `true` to add a link to open the session in the Session Started event message
+Webhooks can be configured by defining an entry in `Webhooks`
+- `Url` - Webhook integration URL given by Discord or Fluxer (`https://discord.com/api/webhooks/WEBHOOK_ID_HERE/WEBHOOK_KEY_HERE`)
+- `Username` - Display name that will be attached to messages sent by this integration, Discord will reject posts if `username` includes `discord`
+- `Avatar` - HTTP or RESDB URL to Avatar/PFP image that will be attached to messages sent by this integration
+- `ThreadID` - The ID of a thread in the channel the Webhook is from to only send headless messages to that thread - Can be left unset
+
+```json
+"Webhooks": [
+    {
+        "Disabled": true,
+        "Url": "https://discord.com/api/webhooks/WEBHOOK_ID_HERE/WEBHOOK_KEY_HERE",
+        "Username": "Example Headless"
+    },
+    {
+        "Url": "https://fluxer.com/api/webhooks/WEBHOOK_ID_HERE/WEBHOOK_KEY_HERE",
+        "Username": "Example Headless"
+    }
+]
+```
 
 ### Auto Invitation Opt-Out
 It's useful to auto-invite users when a headless spins up. However this can get kind of spammy. Users can opt-out of auto-invites with the `/optOut` chat command or by have their name manually entered in the `AutoInviteOptOut` list. The list simply takes user IDs. For example:
@@ -78,17 +91,17 @@ You can use the `/setSessionName` chat command to give sessions names. However y
 ```
 
 ### Configuring Events
-Events can be disabled using the configuration for `DiscordWebhookEnabledEvents`
+Events can be disabled using the configuration for `WebhookEnabledEvents`
 ```json
-"DiscordWebhookEnabledEvents": {
+"WebhookEnabledEvents": {
     "HeadlessStart": true,
     "WorldSaved": false,
 },
 ```
 
-Event colors can be changed under `DiscordWebhookEventColors`
+Event colors can be changed under `WebhookEventColors`
 ```json
-"DiscordWebhookEventColors": {
+"WebhookEventColors": {
     "WorldSaved": "[0;1;0;1]",
     "UserJoin": "[0;0;1;1; Linear]",
 },
@@ -102,6 +115,7 @@ EngineStop / HeadlessStop
 WorldCreated
 WorldSaved
 WorldDestroyed
+WorldCrashed
 
 UserJoin
 UserLeft
@@ -111,8 +125,3 @@ UserLeft
 1. Install [ResoniteModLoader](https://github.com/resonite-modding-group/ResoniteModLoader).
 1. Place [HeadlessTweaks.dll](https://github.com/New-Project-Final-Final-WIP/HeadlessTweaks/releases/latest/download/HeadlessTweaks.dll) into your `rml_mods` folder. This folder should be at `C:\Program Files (x86)\Steam\steamapps\common\Resonite\rml_mods` for a default install. You can create it if it's missing, or if you launch the game once with ResoniteModLoader installed it will create the folder for you.
 1. Start the game. If you want to verify that the mod is working you can check your Resonite logs.
-
-
-Optionally Uses [Discord.NET](https://github.com/discord-net/Discord.Net) for Discord Integration
- - [NuGet](https://www.nuget.org/packages/Discord.Net/)
- - The dlls should be put in the `rml_libs` folder
