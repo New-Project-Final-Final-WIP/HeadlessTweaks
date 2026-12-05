@@ -74,7 +74,7 @@ namespace HeadlessTweaks
                     return;
                 }
 
-                SessionAccessLevel sessionAccessLevel = HeadlessTweaks.DefaultSessionAccessLevel.GetValue();
+                SessionAccessLevel sessionAccessLevel = HeadlessTweaks.DefaultSessionAccessLevel.Value;
                 if (args.Length > 1 && !TryParseAccessLevel(args[1], out sessionAccessLevel))
                 {
                     _ = userMessages.SendTextMessage($"Invalid access level \"{args[1]}\"");
@@ -84,7 +84,7 @@ namespace HeadlessTweaks
                 WorldStartupParameters startInfo = new() {
                     LoadWorldPresetName = args[0],
                     AccessLevel = sessionAccessLevel,
-                    HideFromPublicListing = HeadlessTweaks.DefaultSessionHidden.GetValue()
+                    HideFromPublicListing = HeadlessTweaks.DefaultSessionHidden.Value
                 };
                 if (WorldPresets.Presets.FirstOrDefault(p => p.Name != null && p.Name.Equals(startInfo.LoadWorldPresetName, StringComparison.InvariantCultureIgnoreCase)) == null)
                 {
@@ -106,20 +106,20 @@ namespace HeadlessTweaks
                     return;
                 }
 
-                SessionAccessLevel sessionAccessLevel = HeadlessTweaks.DefaultSessionAccessLevel.GetValue();
+                SessionAccessLevel sessionAccessLevel = HeadlessTweaks.DefaultSessionAccessLevel.Value;
                 if (args.Length > 1 && !TryParseAccessLevel(args[1], out sessionAccessLevel))
                 {
                     _ = userMessages.SendTextMessage($"Invalid access level \"{args[1]}\"");
                     return;
                 }
 
-                var WorldRoster = HeadlessTweaks.WorldRoster.GetValue();
+                var WorldRoster = HeadlessTweaks.WorldRoster.Value;
                 if (!WorldRoster.TryGetValue(args[0], out string worldUrl)) return;
 
                 WorldStartupParameters startInfo = new() {
                     LoadWorldURL = worldUrl,
                     AccessLevel = sessionAccessLevel,
-                    HideFromPublicListing = HeadlessTweaks.DefaultSessionHidden.GetValue()
+                    HideFromPublicListing = HeadlessTweaks.DefaultSessionHidden.Value
                 };
 
                 await CommandWorldSetup(userMessages, startInfo);
@@ -152,7 +152,7 @@ namespace HeadlessTweaks
                     return;
                 }
 
-                SessionAccessLevel sessionAccessLevel = HeadlessTweaks.DefaultSessionAccessLevel.GetValue();
+                SessionAccessLevel sessionAccessLevel = HeadlessTweaks.DefaultSessionAccessLevel.Value;
                 if (args.Length > 1 && !TryParseAccessLevel(args[1], out sessionAccessLevel))
                 {
                     _ = userMessages.SendTextMessage($"Invalid access level \"{args[1]}\"");
@@ -163,7 +163,7 @@ namespace HeadlessTweaks
                 {
                     LoadWorldURL = args[0],
                     AccessLevel = sessionAccessLevel,
-                    HideFromPublicListing = HeadlessTweaks.DefaultSessionHidden.GetValue()
+                    HideFromPublicListing = HeadlessTweaks.DefaultSessionHidden.Value
                 };
                 await CommandWorldSetup(userMessages, startInfo);
             }
@@ -175,7 +175,7 @@ namespace HeadlessTweaks
             {
                 // SessionAccessLevel is an emum
                 // parse the string to an enum value
-                SessionAccessLevel sessionAccessLevel = HeadlessTweaks.DefaultSessionAccessLevel.GetValue();
+                SessionAccessLevel sessionAccessLevel = HeadlessTweaks.DefaultSessionAccessLevel.Value;
                 if (args.Length > 1 && !TryParseAccessLevel(args[0], out sessionAccessLevel))
                 {
                     _ = userMessages.SendTextMessage($"Invalid access level \"{args[0]}\"");
@@ -198,7 +198,7 @@ namespace HeadlessTweaks
                 {
                     LoadWorldURL = worldUrl.ToString(),
                     AccessLevel = sessionAccessLevel,
-                    HideFromPublicListing = HeadlessTweaks.DefaultSessionHidden.GetValue()
+                    HideFromPublicListing = HeadlessTweaks.DefaultSessionHidden.Value
                 };
 
                 await CommandWorldSetup(userMessages, startInfo);
@@ -305,7 +305,7 @@ namespace HeadlessTweaks
                     worldUrl = args[1];
                 }
 
-                var WorldRoster = HeadlessTweaks.WorldRoster.GetValue();
+                var WorldRoster = HeadlessTweaks.WorldRoster.Value;
                 // Check if world name is unique
                 if (WorldRoster.ContainsKey(worldName))
                 {
@@ -357,7 +357,7 @@ namespace HeadlessTweaks
 
                 string worldName = string.Join(" ", args);
 
-                var WorldRoster = HeadlessTweaks.WorldRoster.GetValue();
+                var WorldRoster = HeadlessTweaks.WorldRoster.Value;
                 // Check if world name is unique
                 if (!WorldRoster.ContainsKey(worldName))
                 {
@@ -380,7 +380,7 @@ namespace HeadlessTweaks
             [Command("listRosterWorlds", "List all worlds in the world roster list", "World Management", PermissionLevel.Moderator)]
             public static void ListRosterWorlds(UserMessages userMessages, Message msg, string[] args)
             {
-                var WorldRoster = HeadlessTweaks.WorldRoster.GetValue();
+                var WorldRoster = HeadlessTweaks.WorldRoster.Value;
 
                 var worlds = WorldRoster.Keys.ToList();
                 worlds.Sort();
@@ -399,7 +399,7 @@ namespace HeadlessTweaks
             [Command("listWorlds", "List all worlds in the world roster and in the world presets", "World Management", PermissionLevel.Moderator)]
             public static void ListWorlds(UserMessages userMessages, Message msg, string[] args)
             {
-                var WorldRoster = HeadlessTweaks.WorldRoster.GetValue();
+                var WorldRoster = HeadlessTweaks.WorldRoster.Value;
 
                 var worlds = WorldRoster.Keys.ToList();
                 worlds.Sort();

@@ -8,7 +8,7 @@ namespace HeadlessTweaks.Webhooks;
 public class WebhookEventHooks {
     public static void Init(Harmony harmony)
     {
-        if (!HeadlessTweaks.config.GetValue(HeadlessTweaks.UseWebhooks)) return;
+        if (!HeadlessTweaks.UseWebhooks.Value) return;
 
         var startSession = typeof(World).GetMethod("StartSession");
         var saveWorld = typeof(World).GetMethod("SaveWorld");

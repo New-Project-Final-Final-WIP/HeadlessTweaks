@@ -10,20 +10,20 @@ namespace HeadlessTweaks
         public override string Version => "2.2.2";
         public override string Link => "https://github.com/New-Project-Final-Final-WIP/HeadlessTweaks";
 
-        public static ModConfiguration config;
+        public static ModConfiguration Config { get; private set;}
 
         partial void HandleOldKeys();
 
         public override void OnEngineInit()
         {
-            config = GetConfiguration();
+            Config = GetConfiguration();
             // Initialize default values
             HandleOldKeys();
 
-            config.Save(true);
+            Config.Save(true);
             Harmony harmony = new("page.newweb.HeadlessTweaks");
 
-            if (config.GetValue(UseWebhooks))
+            if (UseWebhooks.Value)
             {
                 Webhooks.WebhookEventHooks.Init(harmony);
             }

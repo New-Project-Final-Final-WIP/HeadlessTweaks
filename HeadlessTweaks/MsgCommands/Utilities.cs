@@ -20,7 +20,7 @@ namespace HeadlessTweaks
 
         private static PermissionLevel GetUserPermissionLevel(string userId)
         {
-            return HeadlessTweaks.PermissionLevels.GetValue().FirstOrDefault(x => x.Key == userId).Value;
+            return HeadlessTweaks.PermissionLevels.Value.FirstOrDefault(x => x.Key == userId).Value;
         }
 
         public async static Task<string> TryGetUserId(string value, bool allowAnyUserId = true, bool onlyLookupContacts = false) {
@@ -260,7 +260,7 @@ namespace HeadlessTweaks
             {
                 if (modulateAlpha)
                 {
-                    var secondaryAlpha = HeadlessTweaks.AlternateListAlpha.GetValue();
+                    var secondaryAlpha = HeadlessTweaks.AlternateListAlpha.Value;
                     if (_alphaMod && secondaryAlpha.HasValue)
                     {
                         message = AlphaMessage(message, secondaryAlpha.Value);

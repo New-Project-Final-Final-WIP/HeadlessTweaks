@@ -40,7 +40,7 @@ namespace HeadlessTweaks
 
                 if (Enum.TryParse(permission, true, out PermissionLevel levelEnum))
                 {
-                    var levels = HeadlessTweaks.PermissionLevels.GetValue();
+                    var levels = HeadlessTweaks.PermissionLevels.Value;
                     levels[userId] = levelEnum;
                     HeadlessTweaks.PermissionLevels.SetValueAndSave(levels);
 
@@ -53,7 +53,7 @@ namespace HeadlessTweaks
             }));
 
 
-            if (HeadlessTweaks.config.GetValue(HeadlessTweaks.UseWebhooks))
+            if (HeadlessTweaks.UseWebhooks.Value)
             {
                 handler.RegisterCommand(new GenericCommand("sendToDiscord", "Sends a message to discord", "<message>", (h, world, args) =>
                 {

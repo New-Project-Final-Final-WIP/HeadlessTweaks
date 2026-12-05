@@ -29,7 +29,7 @@ namespace HeadlessTweaks
             
             if (contact != null)
             {
-                return HeadlessTweaks.AutoInviteOptOutList.GetValue().Contains(contact.ContactUserId);
+                return HeadlessTweaks.AutoInviteOptOutList.Value.Contains(contact.ContactUserId);
             }
 
             return false;

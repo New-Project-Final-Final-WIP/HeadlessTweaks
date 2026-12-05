@@ -54,7 +54,7 @@ namespace HeadlessTweaks
             if (!Userspace.CanSave(world)) return false;
 
             // If our save patch is disabled continue to save the world and skip the rest
-            if (!HeadlessTweaks.SmartAutosaveEnabled.GetValue()) return true;
+            if (!HeadlessTweaks.SmartAutosaveEnabled.Value) return true;
 
             // Ensure there is an entry for this world in the list
             ShouldSaveOnceMore.TryAdd(world, false);

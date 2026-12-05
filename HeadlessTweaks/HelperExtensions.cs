@@ -126,18 +126,10 @@ namespace HeadlessTweaks
             return root;
         }
 
-        public static T GetValue<T>(this ModConfigurationKey<T> key)
-        {
-            return HeadlessTweaks.config.GetValue(key);
-        }
-        public static void SetValue<T>(this ModConfigurationKey<T> key, T value, string eventLabel = null)
-        {
-            HeadlessTweaks.config.Set(key, value, eventLabel);
-        }
         public static void SetValueAndSave<T>(this ModConfigurationKey<T> key, T value, string eventLabel = null)
         {
-            HeadlessTweaks.config.Set(key, value, eventLabel);
-            HeadlessTweaks.config.Save();
+            HeadlessTweaks.Config.Set(key, value, eventLabel);
+            HeadlessTweaks.Config.Save();
         }
 
 

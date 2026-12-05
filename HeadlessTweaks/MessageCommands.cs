@@ -140,7 +140,7 @@ namespace HeadlessTweaks
                     }
                     break;
                 case SkyFrost.Base.MessageType.InviteRequest:
-                    if (!HeadlessTweaks.AutoHandleInviteRequests.GetValue())
+                    if (!HeadlessTweaks.AutoHandleInviteRequests.Value)
                         break;
 
                     var inviteRequest = message.ExtractContent<InviteRequest>();

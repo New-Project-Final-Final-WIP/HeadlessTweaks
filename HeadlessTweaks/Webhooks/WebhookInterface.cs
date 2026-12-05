@@ -121,7 +121,7 @@ public static class WebhookInterface
     private static WebhookEmbed BuildSessionEmbed(World world, string action, string format, uint color, bool linkToSession = false, WebhookEmbedAuthor? author = null) {
         string SessionName = world.RawName;
         
-        var mappings = HeadlessTweaks.SessionIdToName.GetValue();
+        var mappings = HeadlessTweaks.SessionIdToName.Value;
         if (mappings.TryGetValue(world.SessionId, out string value))
         {
             SessionName = value;
@@ -129,7 +129,7 @@ public static class WebhookInterface
         
         string description = string.Format(format, SessionName, world.HostUser.UserName, action);
 
-        if (linkToSession && HeadlessTweaks.WebhookLinkToSession.GetValue()) {
+        if (linkToSession && HeadlessTweaks.WebhookLinkToSession.Value) {
             description += $"\n-# [Join Session](<{Engine.Current.Cloud.ApiEndpoint + "/open/session/" + world.SessionId}>)";
         }
         

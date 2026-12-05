@@ -28,9 +28,9 @@ partial class HeadlessTweaks {
     private static readonly ModConfigurationKey<bool> _oldDiscordLinkToSession = new("DiscordLinkToSession");
 
     private static void TransferKeyValue(ModConfigurationKey oldKey, ModConfigurationKey newKey) {
-        if(config.TryGetValue(oldKey, out object value)) {
-            config.Set(newKey, value);
-            config.Unset(oldKey);
+        if(Config.TryGetValue(oldKey, out object value)) {
+            Config.Set(newKey, value);
+            Config.Unset(oldKey);
         }
     }
 
@@ -40,11 +40,11 @@ partial class HeadlessTweaks {
         TransferKeyValue(_oldDiscordWebhookEventColors, WebhookEventColors);
         TransferKeyValue(_oldDiscordLinkToSession, WebhookLinkToSession);
 
-        if (config.TryGetValue(_oldDiscordWebhookID, out string oldId) && config.TryGetValue(_oldDiscordWebhookKey, out string oldKey))
+        if (Config.TryGetValue(_oldDiscordWebhookID, out string oldId) && Config.TryGetValue(_oldDiscordWebhookKey, out string oldKey))
         {
-            config.TryGetValue(_oldDiscordWebhookUsername, out string oldUsername);
-            config.TryGetValue(_oldDiscordWebhookAvatar, out string oldAvatar);
-            config.TryGetValue(_oldDiscordWebhookThreadID, out ulong? oldThreadId);
+            Config.TryGetValue(_oldDiscordWebhookUsername, out string oldUsername);
+            Config.TryGetValue(_oldDiscordWebhookAvatar, out string oldAvatar);
+            Config.TryGetValue(_oldDiscordWebhookThreadID, out ulong? oldThreadId);
 
             Webhooks.WebhookDefinition def = new () {
                 Url = "https://discord.com/api/webhooks/" + oldId + "/" + oldKey,
@@ -55,13 +55,13 @@ partial class HeadlessTweaks {
 
             var list = WebhookDefinitions.Value;
             list[0] = def;
-            WebhookDefinitions.SetValue(list);
+            WebhookDefinitions.Value = list;
             
-            config.Unset(_oldDiscordWebhookID);
-            config.Unset(_oldDiscordWebhookKey);
-            config.Unset(_oldDiscordWebhookUsername);
-            config.Unset(_oldDiscordWebhookAvatar);
-            config.Unset(_oldDiscordWebhookThreadID);
+            Config.Unset(_oldDiscordWebhookID);
+            Config.Unset(_oldDiscordWebhookKey);
+            Config.Unset(_oldDiscordWebhookUsername);
+            Config.Unset(_oldDiscordWebhookAvatar);
+            Config.Unset(_oldDiscordWebhookThreadID);
         }
     }
 }
