@@ -55,7 +55,7 @@ namespace HeadlessTweaks
 
             if (HeadlessTweaks.UseWebhooks.Value)
             {
-                handler.RegisterCommand(new GenericCommand("sendToDiscord", "Sends a message to discord", "<message>", (h, world, args) =>
+                handler.RegisterCommand(new GenericCommand("sendToWebhook", "Sends a message to the defined webhooks", "<message>", (h, world, args) =>
                 {
                     if (args.Count == 0)
                     {
