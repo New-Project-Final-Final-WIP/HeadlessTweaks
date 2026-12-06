@@ -26,10 +26,9 @@ namespace HeadlessTweaks
             Config = GetConfiguration();
             // Translate old configuration keys to new ones
             HandleOldKeys();
-            
-            Warn("Equality Check 1: ", AutoInviteOptOutList == AutoInviteOptOutList, AutoInviteOptOutList.GetType(), _autoInviteOptOutList.HasValue());
-
             Config.Save(true);
+
+            
             Harmony harmony = new("page.newweb.HeadlessTweaks");
 
             if (UseWebhooks.Value)
