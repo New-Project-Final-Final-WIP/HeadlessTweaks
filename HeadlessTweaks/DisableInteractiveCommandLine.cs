@@ -24,7 +24,7 @@ namespace HeadlessTweaks
         /// <param name="harmony">The <see cref="Harmony"/> instance to use for patching.</param>
         public static void Init(Harmony harmony)
         {
-            if (HeadlessTweaks.DisableInteractivePrompt.Value) {
+            if (!HeadlessTweaks.DisableInteractivePrompt.Value) {
                 HeadlessTweaks.Debug("Not applying non-interactive command line patch");
                 return;
             }
