@@ -50,6 +50,11 @@ public static class WebhookInterface
                 Content = new StringContent(body, Encoding.UTF8, "application/json")
             };
             
+            // TODO: Handle rate limits
+            //      https://docs.discord.com/developers/topics/rate-limits
+            //      https://docs.fluxer.com/topics/rate-limits/
+            //      x-ratelimit-bucket, x-ratelimit-limit, x-ratelimit-remaining, 
+            //      x-ratelimit-reset - Unix seconds for bucket reset
             // Send off the request
             try {
                 using HttpResponseMessage response = await Engine.Current.Cloud.SafeHttpClient.SendAsync(request);

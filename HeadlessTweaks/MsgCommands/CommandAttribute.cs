@@ -9,7 +9,7 @@ namespace HeadlessTweaks
         // Description: The description of the command
         // Category: The category of the command
         // PermissionLevel: The permission level required to use the command
-        // Alliases: The aliases of the command
+        // Aliases: The aliases of the command
         // Usage: The arguments of the command
 
         [AttributeUsage(AttributeTargets.Method)]

@@ -29,7 +29,7 @@ namespace HeadlessTweaks
         public static void RegisterCommands(Type type)
         {
             // Fetch all the methods that are marked with the Command attribute in the Commands class
-            // Store them in a dictionay with the lowercase command name as the key
+            // Store them in a dictionary with the lowercase command name as the key
 
             // Get all methods under Commands that have the CommandAttribute
             var cmdMethods = type.GetMethods(BindingFlags.Public | BindingFlags.Static).Where(m => m.GetCustomAttributes<CommandAttribute>().Any());
