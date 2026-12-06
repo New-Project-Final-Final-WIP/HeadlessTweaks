@@ -18,7 +18,7 @@ public static class WebhookInterface
             return;
         }
 
-        foreach(var definition in HeadlessTweaks.WebhookDefinitions.Value) {
+        foreach(var definition in HeadlessTweaks.WebhookDefinitions) {
             if(definition.Disabled) continue;
 
             // Skip on bad url
@@ -126,8 +126,7 @@ public static class WebhookInterface
     private static WebhookEmbed BuildSessionEmbed(World world, string action, string format, uint color, bool linkToSession = false, WebhookEmbedAuthor? author = null) {
         string SessionName = world.RawName;
         
-        var mappings = HeadlessTweaks.SessionIdToName.Value;
-        if (mappings.TryGetValue(world.SessionId, out string value))
+        if (HeadlessTweaks.SessionIdToName.TryGetValue(world.SessionId, out string value))
         {
             SessionName = value;
         }

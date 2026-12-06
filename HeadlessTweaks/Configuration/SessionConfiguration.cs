@@ -19,12 +19,17 @@ public partial class HeadlessTweaks {
     public static readonly ModConfigurationKey<bool> SmartAutosaveEnabled = new("SmartAutosave", "Disable autosave if there are no users in current world", () => false);
 
     [AutoRegisterConfigKey]
-    public static readonly ModConfigurationKey<List<string>> AutoInviteOptOutList = new("AutoInviteOptOut", "Auto Invite Opt Out", () => [], internalAccessOnly: true);
-
-    [AutoRegisterConfigKey]
     public static readonly ModConfigurationKey<bool> AutoHandleInviteRequests = new("AutoHandleInviteRequests", "Allow headless tweaks automatically handle direct invite requests based on the same rules as reqInvite", () => true);
 
-    [AutoRegisterConfigKey]
-    public static readonly ModConfigurationKey<Dictionary<string, string>> WorldRoster = new("WorldRoster", "World Roster", () => []);
 
+
+    [AutoRegisterConfigKey]
+    private static readonly ModConfigurationKey<List<string>> _autoInviteOptOutList = new("AutoInviteOptOut", "Auto Invite Opt Out", () => [], internalAccessOnly: true);
+
+    [AutoRegisterConfigKey]
+    private static readonly ModConfigurationKey<Dictionary<string, string>> _worldRoster = new("WorldRoster", "World Roster", () => []);
+
+    // Collection Proxies
+    public static List<string> AutoInviteOptOutList { get => EnsureCollectionKey(_autoInviteOptOutList); }
+    public static Dictionary<string, string> WorldRoster { get => EnsureCollectionKey(_worldRoster); }
 }

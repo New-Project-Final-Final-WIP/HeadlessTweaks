@@ -36,14 +36,14 @@ public static class WebhookEventExtensions {
 
     public static uint GetColor(this WebhookEvents value)
     {
-        if (HeadlessTweaks.WebhookEventColors.Value.TryGetValue(value, out var color)) return color.ToColorCode();
+        if (HeadlessTweaks.WebhookEventColors.TryGetValue(value, out var color)) return color.ToColorCode();
         
         return DefaultColors[value];
     }
 
     public static bool IsEnabled(this WebhookEvents value)
     {
-        if (HeadlessTweaks.WebhookEnabledEvents.Value.TryGetValue(value, out var enabled)) return enabled; 
+        if (HeadlessTweaks.WebhookEnabledEvents.TryGetValue(value, out var enabled)) return enabled; 
         return true;
     }
 

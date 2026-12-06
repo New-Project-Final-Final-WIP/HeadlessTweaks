@@ -20,7 +20,7 @@ namespace HeadlessTweaks
 
         private static PermissionLevel GetUserPermissionLevel(string userId)
         {
-            return HeadlessTweaks.PermissionLevels.Value.FirstOrDefault(x => x.Key == userId).Value;
+            return HeadlessTweaks.PermissionLevels.FirstOrDefault(x => x.Key == userId).Value;
         }
 
         public async static Task<string> TryGetUserId(string value, bool allowAnyUserId = true, bool onlyLookupContacts = false) {

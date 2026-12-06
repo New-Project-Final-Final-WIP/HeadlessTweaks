@@ -36,8 +36,8 @@ partial class HeadlessTweaks {
 
     partial void HandleOldKeys() {
         TransferKeyValue(_oldUseDiscordWebhook, UseWebhooks);
-        TransferKeyValue(_oldDiscordWebhookEnabledEvents, WebhookEnabledEvents);
-        TransferKeyValue(_oldDiscordWebhookEventColors, WebhookEventColors);
+        TransferKeyValue(_oldDiscordWebhookEnabledEvents, _webhookEnabledEvents);
+        TransferKeyValue(_oldDiscordWebhookEventColors, _webhookEventColors);
         TransferKeyValue(_oldDiscordLinkToSession, WebhookLinkToSession);
 
         if (Config.TryGetValue(_oldDiscordWebhookID, out string oldId) && Config.TryGetValue(_oldDiscordWebhookKey, out string oldKey))
@@ -53,9 +53,7 @@ partial class HeadlessTweaks {
                 ThreadID = oldThreadId
             };
 
-            var list = WebhookDefinitions.Value;
-            list[0] = def;
-            WebhookDefinitions.Value = list;
+            WebhookDefinitions[0] = def;
             
             Config.Unset(_oldDiscordWebhookID);
             Config.Unset(_oldDiscordWebhookKey);

@@ -24,12 +24,12 @@ namespace HeadlessTweaks
 
         private static bool CheckSkippedUsernames(string username)
         {
-            // This would be simpler if HeadlessTweaks used usernames in config instead of userids
-            var contact = Engine.Current.Cloud.Contacts.FindContact((Contact f) => f.ContactUsername.Equals(username, StringComparison.InvariantCultureIgnoreCase));
+            // This would be simpler if HeadlessTweaks used usernames in config instead of userIds
+            var contact = Engine.Current.Cloud.Contacts.FindContact(f => f.ContactUsername.Equals(username, StringComparison.InvariantCultureIgnoreCase));
             
             if (contact != null)
             {
-                return HeadlessTweaks.AutoInviteOptOutList.Value.Contains(contact.ContactUserId);
+                return HeadlessTweaks.AutoInviteOptOutList.Contains(contact.ContactUserId);
             }
 
             return false;

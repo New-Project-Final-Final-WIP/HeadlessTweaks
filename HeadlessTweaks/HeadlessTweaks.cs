@@ -12,13 +12,13 @@ namespace HeadlessTweaks
 
         public static ModConfiguration Config { get; private set;}
 
-        partial void HandleOldKeys();
-
         public override void OnEngineInit()
         {
             Config = GetConfiguration();
-            // Initialize default values
+            // Translate old configuration keys to new ones
             HandleOldKeys();
+            
+            Warn("Equality Check 1: ", AutoInviteOptOutList == AutoInviteOptOutList, AutoInviteOptOutList.GetType(), _autoInviteOptOutList.HasValue());
 
             Config.Save(true);
             Harmony harmony = new("page.newweb.HeadlessTweaks");
@@ -39,6 +39,28 @@ namespace HeadlessTweaks
             MessageCommands.Init();
             AutoInviteOptOut.Init(harmony);
             SmartAutosave.Init(harmony);
+        }
+    
+
+        partial void HandleOldKeys();
+
+        /// <summary>
+        /// Ensure all collection based configuration keys are set to a value
+        /// </summary>
+        /// <remarks>
+        /// This is to work around an issue with collection based config keys<br/>
+        ///
+        /// The issue is that when getting <c>ModConfigurationKey&lt;T&gt;.Value</c>,
+        /// the default value it returns is not stored once generated. <br/>
+        /// Meaning if you have a collection based compute default, if the value is not set,
+        /// a new collection object is returned every time
+        /// </remarks>
+        private static T EnsureCollectionKey<T>(ModConfigurationKey<T> key) {
+            if(!key.HasValue() && key.TryComputeDefaultTyped(out T value))
+            {
+                key.Value = value;
+            }
+            return key.Value;
         }
     }
 }

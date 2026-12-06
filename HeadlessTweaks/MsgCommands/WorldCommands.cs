@@ -113,7 +113,7 @@ namespace HeadlessTweaks
                     return;
                 }
 
-                var WorldRoster = HeadlessTweaks.WorldRoster.Value;
+                var WorldRoster = HeadlessTweaks.WorldRoster;
                 if (!WorldRoster.TryGetValue(args[0], out string worldUrl)) return;
 
                 WorldStartupParameters startInfo = new() {
@@ -305,7 +305,7 @@ namespace HeadlessTweaks
                     worldUrl = args[1];
                 }
 
-                var WorldRoster = HeadlessTweaks.WorldRoster.Value;
+                var WorldRoster = HeadlessTweaks.WorldRoster;
                 // Check if world name is unique
                 if (WorldRoster.ContainsKey(worldName))
                 {
@@ -316,12 +316,12 @@ namespace HeadlessTweaks
                 if (string.IsNullOrWhiteSpace(worldUrl))
                 {
                     // Ask the user to send a world orb
-                    var recievedObject = await userMessages.RequestObjectMessage("No Uri provided, send a world orb");
+                    var receivedObject = await userMessages.RequestObjectMessage("No Uri provided, send a world orb");
 
-                    if (recievedObject == null) return;
+                    if (receivedObject == null) return;
 
                     // Check if the object is a world orb
-                    var worldUrlResult = await ExtractOrbUrl(userMessages, recievedObject.AssetURI);
+                    var worldUrlResult = await ExtractOrbUrl(userMessages, receivedObject.AssetURI);
 
                     if (worldUrlResult == null) return;
 
@@ -338,8 +338,8 @@ namespace HeadlessTweaks
                 // Add the world to the world roster
                 WorldRoster.Add(worldName, worldUrl);
 
-                // Save the world roster
-                HeadlessTweaks.WorldRoster.SetValueAndSave(WorldRoster);
+                // Save the config
+                HeadlessTweaks.Config.Save(true);
 
                 _ = userMessages.SendTextMessage($"Added \"{worldName}\" to the world roster");
             }
@@ -357,7 +357,7 @@ namespace HeadlessTweaks
 
                 string worldName = string.Join(" ", args);
 
-                var WorldRoster = HeadlessTweaks.WorldRoster.Value;
+                var WorldRoster = HeadlessTweaks.WorldRoster;
                 // Check if world name is unique
                 if (!WorldRoster.ContainsKey(worldName))
                 {
@@ -368,8 +368,8 @@ namespace HeadlessTweaks
                 // Remove the world from the world roster
                 WorldRoster.Remove(worldName);
 
-                // Save the world roster
-                HeadlessTweaks.WorldRoster.SetValueAndSave(WorldRoster);
+                // Save the config
+                HeadlessTweaks.Config.Save(true);
 
                 _ = userMessages.SendTextMessage($"Removed \"{worldName}\" from the world roster");
 
@@ -380,7 +380,7 @@ namespace HeadlessTweaks
             [Command("listRosterWorlds", "List all worlds in the world roster list", "World Management", PermissionLevel.Moderator)]
             public static void ListRosterWorlds(UserMessages userMessages, Message msg, string[] args)
             {
-                var WorldRoster = HeadlessTweaks.WorldRoster.Value;
+                var WorldRoster = HeadlessTweaks.WorldRoster;
 
                 var worlds = WorldRoster.Keys.ToList();
                 worlds.Sort();
@@ -399,7 +399,7 @@ namespace HeadlessTweaks
             [Command("listWorlds", "List all worlds in the world roster and in the world presets", "World Management", PermissionLevel.Moderator)]
             public static void ListWorlds(UserMessages userMessages, Message msg, string[] args)
             {
-                var WorldRoster = HeadlessTweaks.WorldRoster.Value;
+                var WorldRoster = HeadlessTweaks.WorldRoster;
 
                 var worlds = WorldRoster.Keys.ToList();
                 worlds.Sort();

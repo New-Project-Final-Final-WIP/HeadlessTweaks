@@ -6,6 +6,7 @@ using SkyFrost.Base;
 using Elements.Core;
 using ResoniteModLoader;
 using System.Timers;
+using System.Reflection;
 
 namespace HeadlessTweaks
 {
@@ -126,16 +127,8 @@ namespace HeadlessTweaks
             return root;
         }
 
-        public static void SetValueAndSave<T>(this ModConfigurationKey<T> key, T value, string eventLabel = null)
-        {
-            HeadlessTweaks.Config.Set(key, value, eventLabel);
-            HeadlessTweaks.Config.Save();
-        }
-
-
-        // Wait for response using tastcompletionsoruce
+        // Wait for response
         // Add a task completion source to the dictionary MessageCommands.responseTasks
-
         public static async Task<Message> WaitForResponse(this UserMessages userMessages, double timeLimit = 0)
         {
             var tcs = new TaskCompletionSource<Message>();
@@ -170,7 +163,6 @@ namespace HeadlessTweaks
         }
 
         // Request an object message from the user
-
         public static async Task<FrooxEngine.Store.Record> RequestObjectMessage(this UserMessages userMessages, string message, double timeLimit = 45)
         {
             _ = userMessages.SendTextMessage(message);
@@ -233,6 +225,13 @@ namespace HeadlessTweaks
 
                 await Task.Delay(100);
             }
+        }
+    
+    
+    
+        private static readonly FieldInfo _HasValueField = typeof(ModConfigurationKey).GetField("HasValue", System.Reflection.BindingFlags.Instance| System.Reflection.BindingFlags.NonPublic);
+        public static bool HasValue(this ModConfigurationKey key) {
+            return (bool)_HasValueField.GetValue(key);
         }
     }
 }

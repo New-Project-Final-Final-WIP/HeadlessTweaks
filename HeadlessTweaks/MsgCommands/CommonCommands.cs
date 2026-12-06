@@ -110,7 +110,7 @@ namespace HeadlessTweaks
             [Command("optOut", "Toggles opt out of auto-invites", "Common")]
             public static void OptOut(UserMessages userMessages, Message msg, string[] args)
             {
-                var optOut = HeadlessTweaks.AutoInviteOptOutList.Value;
+                var optOut = HeadlessTweaks.AutoInviteOptOutList;
                 if (optOut.Contains(msg.SenderId))
                 {
                     optOut.Remove(msg.SenderId);
@@ -121,7 +121,7 @@ namespace HeadlessTweaks
                     optOut.Add(msg.SenderId);
                     _ = userMessages.SendTextMessage("Opted out of auto-invites");
                 }
-                HeadlessTweaks.AutoInviteOptOutList.SetValueAndSave(optOut);
+                HeadlessTweaks.Config.Save(true);
             }
 
             // Mark all as read

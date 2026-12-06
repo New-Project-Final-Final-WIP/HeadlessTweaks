@@ -55,9 +55,8 @@ namespace HeadlessTweaks
                         _ = userMessages.SendTextMessage("You can not set a user's permission level higher than yours");
                         return;
                     }
-                    var levels = HeadlessTweaks.PermissionLevels.Value;
-                    levels[userId] = levelEnum;
-                    HeadlessTweaks.PermissionLevels.SetValueAndSave(levels);
+                    HeadlessTweaks.PermissionLevels[userId] = levelEnum;
+                    HeadlessTweaks.Config.Save(true);
 
                     _ = userMessages.SendTextMessage("Permission level set to " + levelEnum);
                 }
