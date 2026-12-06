@@ -1,0 +1,88 @@
+<Project>
+	<PropertyGroup>
+		<CopyToGame>true</CopyToGame>
+
+		<Company>New_Project_Final_Final_WIP</Company>
+		<ReverseDomain>page.newweb</ReverseDomain>
+		<Copyright>Copyright © $(Company) 2026</Copyright>
+
+		<Product>HeadlessTweaks</Product>
+		<VersionPrefix>2.2.2</VersionPrefix>
+
+		<Description>Adds some nice to have features to headless clients</Description>
+		<RepositoryUrl>https://github.com/New-Project-Final-Final-WIP/$(Product)</RepositoryUrl>
+		
+		<Authors>$(Company)</Authors>
+		<AssemblyTitle>$(Product)</AssemblyTitle>
+		<PackageID>$(ReverseDomain).$(Product)</PackageID>
+		<RootNamespace>$(Product)</RootNamespace>
+
+		<AppName>Resonite</AppName>
+		<ModLoaderShort>rml</ModLoaderShort>
+		<TargetFramework>net11.0</TargetFramework>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- Use BepInEx.ResonitePluginInfoProps to generate a metadata class from project properties 
+			<PackageID>		-> Metadata.GUID
+			<Product>		-> Metadata.NAME
+			<Version>		-> Metadata.VERSION
+			<Authors>		-> Metadata.AUTHORS
+			<RepositoryUrl> -> Metadata.REPOSITORY_URL
+		-->
+		<PackageReference Include="BepInEx.ResonitePluginInfoProps" Version="3.*"/>
+	</ItemGroup>
+
+	<PropertyGroup>
+		<OutputType>Library</OutputType>
+		<AppDesignerFolder>Properties</AppDesignerFolder>
+		<LangVersion>14.0</LangVersion>
+		<FileAlignment>512</FileAlignment>
+		<Deterministic>true</Deterministic>
+
+		<ImplicitUsings>enable</ImplicitUsings>
+		<EnableNETAnalyzers>True</EnableNETAnalyzers>
+		<AnalysisLevel>11.0-Recommended</AnalysisLevel>
+
+		<CopyLocal>false</CopyLocal>
+
+		<ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
+
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+		<!-- Add nuget source for BepInEx.ResonitePluginInfoProps -->
+		<RestoreAdditionalProjectSources>
+			https://nuget-modding.resonite.net/v3/index.json;
+		</RestoreAdditionalProjectSources>
+		<!-- Suppress Quality rules triggered by BepInEx.ResonitePluginInfoProps -->
+		<NoWarn>CA1707;CA1720</NoWarn>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(AppPath)'==''">
+		<AppPath>$(MSBuildThisFileDirectory)$(AppName)</AppPath>
+		<AppPath Condition="Exists('E:\Programs\Steam\steamapps\common\$(AppName)')">E:\Programs\Steam\steamapps\common\$(AppName)\</AppPath>
+		<AppPath Condition="Exists('E:\SteamLibrary\steamapps\common\$(AppName)')">E:\SteamLibrary\steamapps\common\$(AppName)\</AppPath>
+		<AppPath Condition="Exists('$(HOME)/.steam/steam/steamapps/common/$(AppName)/')">$(HOME)/.steam/steam/steamapps/common/$(AppName)/</AppPath>
+		<AppPath Condition="Exists('C:\Program Files (x86)\Steam\steamapps\common\$(AppName)\')">C:\Program Files (x86)\Steam\steamapps\common\$(AppName)\</AppPath>
+		
+		<AppPath>$(MSBuildThisFileDirectory)$(AppName)\Headless\</AppPath>
+		<AppPath Condition="Exists('$(AppPath)Headless\')">$(AppPath)Headless\</AppPath>
+		<AppPath Condition="Exists('$(AppPath)Tools\Headless\')">$(AppPath)Tools\Headless\</AppPath>
+		<AppPath Condition="Exists('E:\Resonite\Headless\')">E:\Resonite\Headless\</AppPath>
+
+		<AppData>$(AppPath)</AppData>
+		<AppData Condition="Exists('$(AppPath)Headless\')">$(AppPath)Headless\</AppData>
+		<!--
+			Minimize search paths and add our own $(AppPath)
+			https://github.com/dotnet/msbuild/blob/e2ae90420b0fe3db1c9321470b2ef53eea9a0ba0/src/Tasks/Microsoft.Common.CurrentVersion.targets#L632-L658
+		-->
+		<AssemblySearchPaths>$(AppData);{RawFileName};{HintPathFromItem};{TargetFrameworkDirectory}</AssemblySearchPaths>
+	</PropertyGroup>
+
+	<ItemDefinitionGroup>
+		<!-- Don't copy the referenced dlls to our output folders -->
+		<Reference>
+			<Private>false</Private>
+		</Reference>
+	</ItemDefinitionGroup>
+</Project>

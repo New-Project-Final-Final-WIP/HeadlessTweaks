@@ -5,10 +5,10 @@ namespace HeadlessTweaks
 {
     public partial class HeadlessTweaks : ResoniteMod
     {
-        public override string Name => "HeadlessTweaks";
-        public override string Author => "New_Project_Final_Final_WIP";
-        public override string Version => "2.2.2";
-        public override string Link => "https://github.com/New-Project-Final-Final-WIP/HeadlessTweaks";
+        public override string Name => PluginMetadata.NAME;
+        public override string Author => PluginMetadata.AUTHORS;
+        public override string Version => PluginMetadata.VERSION;
+        public override string Link => PluginMetadata.REPOSITORY_URL;
 
         public static ModConfiguration Config { get; private set;}
 
@@ -20,7 +20,7 @@ namespace HeadlessTweaks
             Config.Save(true);
 
             
-            Harmony harmony = new("page.newweb.HeadlessTweaks");
+            Harmony harmony = new(PluginMetadata.GUID);
 
             if (UseWebhooks.Value)
             {
