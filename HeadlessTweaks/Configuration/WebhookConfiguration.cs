@@ -5,6 +5,7 @@ using Elements.Core;
 namespace HeadlessTweaks;
 
 public partial class HeadlessTweaks {
+    
     /// <summary>
     /// Are webhooks enabled
     /// </summary>

@@ -12,15 +12,6 @@ namespace HeadlessTweaks
 
         public static ModConfiguration Config { get; private set;}
 
-        /// <summary>
-        /// Disables the interactive commandline.
-        /// </summary>
-        [AutoRegisterConfigKey]
-        public static readonly ModConfigurationKey<bool> DisableInteractivePrompt = new(
-            "DisableInteractivePrompt",
-            "Disables interactive console command behavior. Useful if you have no direct stdin access to your executable (i.e. systemd/Windows service). Requires a restart to take effect",
-            () => false);
-
         public override void OnEngineInit()
         {
             Config = GetConfiguration();
