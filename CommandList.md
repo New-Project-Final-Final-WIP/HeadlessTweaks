@@ -58,6 +58,8 @@ This is a list of commands that can be used in-game.
 * [setSessionAccessLevel](#setSessionAccessLevel)
 * [hideFromListing](#hideFromListing)
 * [setSessionName](#setSessionName)
+* [enableResoniteLink](#enableResoniteLink)
+* [disableResoniteLink](#disableResoniteLink)
 
 ## Command Details
 
@@ -287,4 +289,18 @@ This is a list of commands that can be used in-game.
 * **Description:** Set the name of a session
 * **Category:** World Management
 * **Aliases:** setWorldName, worldName, sessionName
+
+### enableResoniteLink
+
+* **Permission:** Administrator
+* **Syntax:** /enableResoniteLink [port] [?world name...]
+* **Description:** Enables resonite link for a port, negative port values will be randomized
+* **Category:** World Management
+
+### disableResoniteLink
+
+* **Permission:** Administrator
+* **Syntax:** /disableResoniteLink [?world name...]
+* **Description:** Disables resonite link in a world
+* **Category:** World Management
 

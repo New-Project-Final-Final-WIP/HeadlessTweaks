@@ -256,7 +256,6 @@ namespace HeadlessTweaks
                     return;
                 }
 
-                // Datamodel moment :((())))))))
                 await world.Coroutines.StartTask(async () => {
                     await new ToWorld();
                     user.Role = role;
@@ -419,7 +418,6 @@ namespace HeadlessTweaks
 
             // Close world command
             // Usage: /closeWorld [?world name...]
-
             [Command("closeWorld", "Close a world", "World Management", PermissionLevel.Moderator, usage: "[?world name...]")]
             public static async Task CloseWorld(UserMessages userMessages, Message msg, string[] args)
             {
@@ -556,6 +554,79 @@ namespace HeadlessTweaks
                 world.Name = newName;
 
                 _ = userMessages.SendTextMessage($"Session name set to \"{newName}\"");
+            }
+        
+            
+            // Command to enable resonite link on a specific port
+            // Usage: /enableResoniteLink [port] [?world name...]
+            [Command("enableResoniteLink", "Enables resonite link for a port, negative port values will be randomized", "World Management", PermissionLevel.Administrator, usage: "[port] [?world name...]")]
+            public static void EnableResoniteLink(UserMessages userMessages, Message msg, string[] args)
+            {
+                if (args.Length < 1)
+                {
+                    _ = userMessages.SendTextMessage("Usage: /enableResoniteLink [port] [?world name...]");
+                    return;
+                }
+                
+                if (!int.TryParse(args[0], out int parsedPort))
+                {
+                    _ = userMessages.SendTextMessage($"Unable to parse port: '{args[0]}'");
+                    return;
+                }
+
+                // Any negative value should just pass null to 
+                int? port = null;
+                // Parsed port is too big
+                if(parsedPort > ushort.MaxValue) {
+                    _ = userMessages.SendTextMessage($"Port number {parsedPort} is too large, max is {ushort.MaxValue}");
+                    return;
+                } 
+                // Use the parsed port if it is not negative
+                else if (parsedPort >= 0) {
+                    port = parsedPort;
+                }
+
+                // Get the world name from joining the args
+                // skip the port if it was parsed
+                var worldName = string.Join(" ", args.Skip(1));
+
+                // Get the users world or focused world
+                var world = GetWorldOrUserWorld(userMessages, worldName, msg.SenderId, false);
+                if (world == null)
+                    return;
+
+                if(!world.IsAllowedToRunResoniteLink()) {
+                    _ = userMessages.SendTextMessage($"Not allowed to start resonite link for {world.Name}");
+                    return;
+                }
+
+                if (world.StartResoniteLink(port))
+                {
+                    _ = userMessages.SendTextMessage($"Started resonite link for {world.Name} on port {world.ResoniteLink.Port}");
+                    return;
+                }
+                _ = userMessages.SendTextMessage($"Failed to start resonite link for World {world.Name}");
+            }
+            // Command to enable resonite link on a specific port
+            // Usage: /disableResoniteLink [?world name...]
+            [Command("disableResoniteLink", "Disables resonite link in a world", "World Management", PermissionLevel.Administrator, usage: "[?world name...]")]
+            public static void DisableResoniteLink(UserMessages userMessages, Message msg, string[] args)
+            {
+                // Get the world name from joining the args
+                // skip the port if it was parsed
+                var worldName = string.Join(" ", args);
+
+                // Get the users world or focused world
+                var world = GetWorldOrUserWorld(userMessages, worldName, msg.SenderId, false);
+                if (world == null)
+                    return;
+
+                if (world.StopResoniteLink())
+                {
+                    _ = userMessages.SendTextMessage($"Stopped resonite link for {world.Name}");
+                    return;
+                }
+                _ = userMessages.SendTextMessage($"Resonite link is not running for {world.Name}");
             }
         }
     }

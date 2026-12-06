@@ -233,5 +233,15 @@ namespace HeadlessTweaks
         public static bool HasValue(this ModConfigurationKey key) {
             return (bool)_HasValueField.GetValue(key);
         }
+
+        public static readonly MethodInfo _SetResoniteLink = typeof(World).GetProperty("ResoniteLink", BindingFlags.Instance | BindingFlags.Public).GetSetMethod(true);
+        /// <summary> Extension method to destroy and clear resonite link for this world </summary>
+        public static bool StopResoniteLink(this World world) {
+            if(world.ResoniteLink is null) return false;
+            
+            world.ResoniteLink.Dispose();
+            _SetResoniteLink.Invoke(world, [null]);
+            return true;
+        }
     }
 }
