@@ -12,6 +12,15 @@ namespace HeadlessTweaks
 
         public static ModConfiguration Config { get; private set;}
 
+        /// <summary>
+        /// Disables the interactive commandline.
+        /// </summary>
+        [AutoRegisterConfigKey]
+        public static readonly ModConfigurationKey<bool> DisableInteractivePrompt = new(
+            "DisableInteractivePrompt",
+            "Disables interactive console command behavior. Useful if you have no direct stdin access to your executable (i.e. systemd/Windows service). Requires a restart to take effect",
+            () => false);
+
         public override void OnEngineInit()
         {
             Config = GetConfiguration();
@@ -29,7 +38,7 @@ namespace HeadlessTweaks
             }
 
             // If we are not loaded by a headless client skip the rest
-            if (!ModLoader.IsHeadless) 
+            if (!ModLoader.IsHeadless)
             {
                 Warn("Headless Not Detected! Skipping headless specific modules");
                 return;
@@ -39,6 +48,7 @@ namespace HeadlessTweaks
             MessageCommands.Init();
             AutoInviteOptOut.Init(harmony);
             SmartAutosave.Init(harmony);
+            DisableInteractiveCommandLine.Init(harmony);
         }
     
 
