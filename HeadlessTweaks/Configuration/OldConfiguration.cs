@@ -27,6 +27,9 @@ partial class HeadlessTweaks {
     [AutoRegisterConfigKey]
     private static readonly ModConfigurationKey<bool> _oldDiscordLinkToSession = new("DiscordLinkToSession");
 
+    /// <summary>
+    /// Set <paramref name="newKey"/> from <paramref name="oldKey"/> and unset <paramref name="oldKey"/>
+    /// </summary>
     private static void TransferKeyValue(ModConfigurationKey oldKey, ModConfigurationKey newKey) {
         if(Config.TryGetValue(oldKey, out object value)) {
             Config.Set(newKey, value);
@@ -34,7 +37,10 @@ partial class HeadlessTweaks {
         }
     }
 
-    partial void HandleOldKeys() {
+    /// <summary>
+    /// Handle translating the old configuration keys to their new ones
+    /// </summary>
+    private static void HandleOldKeys() {
         TransferKeyValue(_oldUseDiscordWebhook, UseWebhooks);
         TransferKeyValue(_oldDiscordWebhookEnabledEvents, _webhookEnabledEvents);
         TransferKeyValue(_oldDiscordWebhookEventColors, _webhookEventColors);

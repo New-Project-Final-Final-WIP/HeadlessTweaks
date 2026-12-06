@@ -5,15 +5,20 @@ namespace HeadlessTweaks;
 
 public partial class HeadlessTweaks {
 
-    // secondary alpha for lists in messages float
+    /// <summary>
+    /// The alpha to use for alternating list items sent in command messages
+    /// </summary>
     [AutoRegisterConfigKey]
-    public static readonly ModConfigurationKey<float?> AlternateListAlpha = new("AlternateListAlpha", "Alternate List Alpha", () => 0.4f);
+    public static readonly ModConfigurationKey<float?> AlternateListAlpha = new("AlternateListAlpha", "The alpha to use for alternating list items sent in command messages", () => 0.4f);
 
 
 
     [AutoRegisterConfigKey]
-    private static readonly ModConfigurationKey<Dictionary<string, PermissionLevel>> _permissionLevels = new("PermissionLevels", "Permission Levels", () => []);
+    private static readonly ModConfigurationKey<Dictionary<string, PermissionLevel>> _permissionLevels = new("PermissionLevels", "General permission levels for each user", () => []);
     
     // Collection Proxies
+    /// <summary>
+    /// A dictionary of the a given user id to their configured <see cref="PermissionLevel"/>
+    /// </summary>
     public static Dictionary<string, PermissionLevel> PermissionLevels { get => EnsureCollectionKey(_permissionLevels); }
 }

@@ -49,9 +49,6 @@ namespace HeadlessTweaks
             SmartAutosave.Init(harmony);
             DisableInteractiveCommandLine.Init(harmony);
         }
-    
-
-        partial void HandleOldKeys();
 
         /// <summary>
         /// Ensure all collection based configuration keys are set to a value

@@ -5,9 +5,15 @@ using Elements.Core;
 namespace HeadlessTweaks;
 
 public partial class HeadlessTweaks {
+    /// <summary>
+    /// Are webhooks enabled
+    /// </summary>
     [AutoRegisterConfigKey]
     public static readonly ModConfigurationKey<bool> UseWebhooks = new("UseWebhooks", "Use Discord/Fluxer webhooks", () => false);
     
+    /// <summary>
+    /// Should the session link be added to webhook messages for a session starting
+    /// </summary>
     [AutoRegisterConfigKey]
     public static readonly ModConfigurationKey<bool> WebhookLinkToSession = new("WebhookLinkToSession", "Add a link to open the session in the webhook session started message", () => true);
 
@@ -27,14 +33,24 @@ public partial class HeadlessTweaks {
         new () {Url = "https://discord.com/api/webhooks/{ID}/{KEY}"}
     ]);
     
-    // Rename sessions in webhook
-    // SessionIds to Name
     [AutoRegisterConfigKey]
     private static readonly ModConfigurationKey<Dictionary<string, string>> _sessionIdToName = new("SessionIdToName", "Assign specific session names to session IDs when sending webhooks", () => []);
     
     // Collection Proxies
+    /// <summary>
+    /// Configured enabled state overrides for <see cref="Webhooks.WebhookEvents"/>
+    /// </summary>
     public static Dictionary<Webhooks.WebhookEvents, bool> WebhookEnabledEvents { get => EnsureCollectionKey(_webhookEnabledEvents); }
+    /// <summary>
+    /// Configured color overrides for <see cref="Webhooks.WebhookEvents"/>
+    /// </summary>
     public static Dictionary<Webhooks.WebhookEvents, colorX> WebhookEventColors { get => EnsureCollectionKey(_webhookEventColors); }
+    /// <summary>
+    /// Configured webhook destinations
+    /// </summary>
     public static List<Webhooks.WebhookDefinition> WebhookDefinitions { get => EnsureCollectionKey(_webhookDefinitions); }
+    /// <summary>
+    /// Configured names for specific session ids
+    /// </summary>
     public static Dictionary<string, string> SessionIdToName { get => EnsureCollectionKey(_sessionIdToName); }
 }
