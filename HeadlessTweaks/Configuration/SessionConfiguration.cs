@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using ResoniteModLoader;
 using SkyFrost.Base;
 

@@ -1,10 +1,9 @@
 using FrooxEngine;
-using System.Collections.Generic;
 using Elements.Core;
 
 namespace HeadlessTweaks.Webhooks;
 
-
+#pragma warning disable CA1069
 public enum WebhookEvents
 {
     EngineStart,
@@ -21,6 +20,7 @@ public enum WebhookEvents
     UserJoin,
     UserLeft,
 }
+#pragma warning restore
 
 public static class WebhookEventExtensions {
     static readonly Dictionary<WebhookEvents, uint> DefaultColors = new(){

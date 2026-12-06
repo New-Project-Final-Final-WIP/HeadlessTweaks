@@ -1,71 +1,68 @@
 ﻿using HarmonyLib;
-using System;
 using FrooxEngine.Headless;
 using FrooxEngine;
 
-namespace HeadlessTweaks
+namespace HeadlessTweaks;
+
+public class NewHeadlessCommands
 {
-    class NewHeadlessCommands
+    internal static void Init(Harmony harmony)
     {
-        internal static void Init(Harmony harmony)
+        var target = typeof(HeadlessCommands).GetMethod(nameof(HeadlessCommands.SetupCommonCommands));
+        var postfix = typeof(NewHeadlessCommands).GetMethod(nameof(SetupNewCommands));
+
+        harmony.Patch(target, postfix: new HarmonyMethod(method: postfix));
+    }
+
+    public static void SetupNewCommands(CommandHandler handler)
+    {
+        HeadlessTweaks.Msg("Registering new console commands");
+        handler.RegisterCommand(new GenericCommand("setUserPermission", "Sets a user's permission level", "<user> <permission>", async (h, world, args) =>
         {
-            var target = typeof(HeadlessCommands).GetMethod(nameof(HeadlessCommands.SetupCommonCommands));
-            var postfix = typeof(NewHeadlessCommands).GetMethod(nameof(SetupNewCommands));
-
-            harmony.Patch(target, postfix: new HarmonyMethod(method: postfix));
-        }
-
-        public static void SetupNewCommands(CommandHandler handler)
-        {
-            HeadlessTweaks.Msg("Registering new console commands");
-            handler.RegisterCommand(new GenericCommand("setUserPermission", "Sets a user's permission level", "<user> <permission>", async (h, world, args) =>
+            if (args.Count != 2)
             {
-                if (args.Count != 2)
-                {
-                    HeadlessTweaks.Warn("Please include a user and a permission level");
-                    return;
-                }
-
-                var user = args[0];
-                var permission = args[1];
-
-                var userId = await MessageCommands.TryGetUserId(user);
-
-                if (userId == null)
-                {
-                    HeadlessTweaks.Msg($"Could not find user '{user}', use a user id to override this check");
-                    return;
-                }
-
-
-                if (Enum.TryParse(permission, true, out PermissionLevel levelEnum))
-                {
-                    HeadlessTweaks.PermissionLevels[userId] = levelEnum;
-                    HeadlessTweaks.Config.Save(true);
-
-                    HeadlessTweaks.Msg($"Permission level set to {levelEnum} for {userId}");
-                }
-                else
-                {
-                    HeadlessTweaks.Warn("Invalid permission level");
-                }
-            }));
-
-
-            if (HeadlessTweaks.UseWebhooks.Value)
-            {
-                handler.RegisterCommand(new GenericCommand("sendToWebhook", "Sends a message to the defined webhooks", "<message>", (h, world, args) =>
-                {
-                    if (args.Count == 0)
-                    {
-                        HeadlessTweaks.Warn("Please include a message");
-                        return;
-                    }
-
-                    Webhooks.WebhookInterface.SendEmbed(string.Join(" ", [.. args]), RadiantUI_Constants.Hero.PURPLE);
-                }));
+                HeadlessTweaks.Warn("Please include a user and a permission level");
+                return;
             }
-        }
 
+            var user = args[0];
+            var permission = args[1];
+
+            var userId = await MessageCommands.TryGetUserId(user);
+
+            if (userId == null)
+            {
+                HeadlessTweaks.Msg($"Could not find user '{user}', use a user id to override this check");
+                return;
+            }
+
+
+            if (Enum.TryParse(permission, true, out PermissionLevel levelEnum))
+            {
+                HeadlessTweaks.PermissionLevels[userId] = levelEnum;
+                HeadlessTweaks.Config.Save(true);
+
+                HeadlessTweaks.Msg($"Permission level set to {levelEnum} for {userId}");
+            }
+            else
+            {
+                HeadlessTweaks.Warn("Invalid permission level");
+            }
+        }));
+
+
+        if (HeadlessTweaks.UseWebhooks.Value)
+        {
+            handler.RegisterCommand(new GenericCommand("sendToWebhook", "Sends a message to the defined webhooks", "<message>", (h, world, args) =>
+            {
+                if (args.Count == 0)
+                {
+                    HeadlessTweaks.Warn("Please include a message");
+                    return;
+                }
+
+                Webhooks.WebhookInterface.SendEmbed(string.Join(" ", [.. args]), RadiantUI_Constants.Hero.PURPLE);
+            }));
+        }
     }
 }

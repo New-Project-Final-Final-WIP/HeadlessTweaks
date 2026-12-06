@@ -1,10 +1,9 @@
-﻿namespace HeadlessTweaks
+﻿namespace HeadlessTweaks;
+
+public enum PermissionLevel
 {
-    public enum PermissionLevel
-    {
-        None,
-        Moderator,
-        Administrator,
-        Owner
-    }
+    None,
+    Moderator,
+    Administrator,
+    Owner
 }

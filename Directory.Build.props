@@ -20,6 +20,11 @@
 		<AppName>Resonite</AppName>
 		<ModLoaderShort>rml</ModLoaderShort>
 		<TargetFramework>net11.0</TargetFramework>
+
+		<!-- Disabled project warnings
+			CA1305 - Specify IFormatProvider
+		-->
+		<NoWarn>CA1305</NoWarn>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -55,7 +60,7 @@
 			https://nuget-modding.resonite.net/v3/index.json;
 		</RestoreAdditionalProjectSources>
 		<!-- Suppress Quality rules triggered by BepInEx.ResonitePluginInfoProps -->
-		<NoWarn>CA1707;CA1720</NoWarn>
+		<NoWarn>$(NoWarn);CA1707;CA1720</NoWarn>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(AppPath)'==''">

@@ -4,7 +4,6 @@ using Renderite.Shared;
 
 namespace HeadlessTweaks.Webhooks;
 
-
 public class WebhookEventHooks {
     public static void Init(Harmony harmony)
     {
@@ -13,8 +12,8 @@ public class WebhookEventHooks {
         var startSession = typeof(World).GetMethod("StartSession");
         var saveWorld = typeof(World).GetMethod("SaveWorld");
 
-        var startPostfix = typeof(OtherWebhookEvents).GetMethod("Postfix");
-        var savePostfix = typeof(SaveWorldWebhookEvents).GetMethod("Postfix");
+        var startPostfix = typeof(WebhookEventPatches).GetMethod(nameof(WebhookEventPatches.StartSessionPostfix));
+        var savePostfix = typeof(WebhookEventPatches).GetMethod(nameof(WebhookEventPatches.SaveWorldPostfix));
 
         harmony.Patch(startSession, postfix: new HarmonyMethod(method: startPostfix));
         harmony.Patch(saveWorld, postfix: new HarmonyMethod(method: savePostfix));
@@ -26,19 +25,20 @@ public class WebhookEventHooks {
         });
     }
 
-    [HarmonyPatch(typeof(World), "SaveWorld")]
-    class SaveWorldWebhookEvents
+    [HarmonyPatch(typeof(World))]
+    sealed class WebhookEventPatches
     {
-        public static void Postfix(World __instance)
+        [HarmonyPostfix]
+        [HarmonyPatch("SaveWorld")]
+        public static void SaveWorldPostfix(World __instance)
         {
             WorldSaved(__instance);
             return;
         }
-    }
-    [HarmonyPatch(typeof(World), "StartSession")]
-    class OtherWebhookEvents
-    {
-        public static void Postfix(ref World __result)
+
+        [HarmonyPostfix]
+        [HarmonyPatch("StartSession")]
+        public static void StartSessionPostfix(ref World __result)
         {
             World world = __result;
             __result.UserJoined += UserJoined;
