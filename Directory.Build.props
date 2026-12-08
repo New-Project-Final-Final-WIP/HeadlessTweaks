@@ -7,7 +7,7 @@
 		<Copyright>Copyright © $(Company) 2026</Copyright>
 
 		<Product>HeadlessTweaks</Product>
-		<VersionPrefix>2.2.2</VersionPrefix>
+		<VersionPrefix>2.3.0</VersionPrefix>
 
 		<Description>Adds some nice to have features to headless clients</Description>
 		<RepositoryUrl>https://github.com/New-Project-Final-Final-WIP/$(Product)</RepositoryUrl>
