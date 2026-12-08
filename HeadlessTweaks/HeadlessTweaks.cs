@@ -22,11 +22,8 @@ public partial class HeadlessTweaks : ResoniteMod
         
         Harmony harmony = new(PluginMetadata.GUID);
 
-        if (UseWebhooks.Value)
-        {
-            Webhooks.WebhookEventHooks.Init(harmony);
-        }
-
+        Webhooks.WebhookEventHooks.Init(harmony);
+        
         // If we are not loaded by a headless client skip the rest
         if (!ModLoader.IsHeadless)
         {
