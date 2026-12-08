@@ -3,14 +3,15 @@ using Elements.Core;
 
 namespace HeadlessTweaks.Webhooks;
 
-#pragma warning disable CA1069
 public enum WebhookEvents
 {
     EngineStart,
-    HeadlessStart = 0,
+    [Obsolete("Use EngineStart instead")]
+    HeadlessStart = EngineStart,
 
     EngineStop,
-    HeadlessStop = 1,
+    [Obsolete("Use EngineStop instead")]
+    HeadlessStop = EngineStop,
 
     WorldCreated,
     WorldSaved,
@@ -20,7 +21,6 @@ public enum WebhookEvents
     UserJoin,
     UserLeft,
 }
-#pragma warning restore
 
 public static class WebhookEventExtensions {
     static readonly Dictionary<WebhookEvents, uint> DefaultColors = new(){
