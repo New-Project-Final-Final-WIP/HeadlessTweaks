@@ -7,12 +7,10 @@
         {
             "name": "Launch",
             "type": "PowerShell",
-            "preLaunchTask": "launch-pwsh",
             "request": "launch",
-            "script": "Clear-Host && Write-Host \"Launching Resonite\"",
+            "script": "Clear-Host && dotnet run --project ./$(Split-Path -Path $pwd -Leaf)/ -lp \"Launch Headless\"",
             "cwd": "${cwd}",
-            "internalConsoleOptions": "neverOpen",
-            "createTemporaryIntegratedConsole": false
-        },
+            "createTemporaryIntegratedConsole": true
+        }
     ]
 }

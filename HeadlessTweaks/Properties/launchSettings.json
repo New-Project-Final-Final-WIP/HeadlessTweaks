@@ -1,12 +1,12 @@
 {
   "profiles": {
-    "Launch Windows Headless": {
+    "Launch Headless": {
       "commandName": "Executable",
       "executablePath": "$(AppData)$(AppName).exe",
       "commandLineArgs": "-LoadAssembly \"Libraries/$(AppName)ModLoader.dll\" -HeadlessConfig Config/Config.json",
       "workingDirectory": "$(AppPath)"
     },
-    "Launch Linux Headless": {
+    "Launch WSL Headless": {
       "commandName": "Executable",
       "executablePath": "C:\\Windows\\System32\\wsl.exe",
       "commandLineArgs": "dotnet $(AppData)$(AppName).dll -LoadAssembly \"Libraries/$(AppName)ModLoader.dll\" -HeadlessConfig Config/Config.json",
